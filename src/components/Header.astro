@@ -29,7 +29,7 @@ function isActive(id: PageId, children: PageId[] = []): boolean {
       <!-- Desktop nav + language -->
       <div class="hidden lg:flex items-center gap-1">
         <nav class="flex items-center gap-1" aria-label="Main navigation">
-          {mainNav.map(({ id, labelKey, children = [] }) => (
+          {mainNav.map(({ id, labelKey, children = [], showParentInDropdown }) => (
             <div class="relative group">
               <!-- Top-level item -->
               <a
@@ -53,6 +53,20 @@ function isActive(id: PageId, children: PageId[] = []): boolean {
               <!-- Dropdown -->
               {children.length > 0 && (
                 <div class="absolute top-full left-0 mt-1 w-52 bg-white border border-gray-200 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                  {showParentInDropdown && (
+                    <a
+                      href={getLocalizedUrl(locale, id)}
+                      class:list={[
+                        'block px-4 py-2 text-sm transition-colors first:rounded-t-md border-b border-gray-100',
+                        pageId === id
+                          ? 'bg-accent-50 text-accent-700 font-medium'
+                          : 'text-gray-700 hover:bg-gray-50 hover:text-accent-600',
+                      ]}
+                      aria-current={pageId === id ? 'page' : undefined}
+                    >
+                      {t(locale, `nav.${id}`)}
+                    </a>
+                  )}
                   {children.map((childId) => (
                     <a
                       href={getLocalizedUrl(locale, childId)}
@@ -101,7 +115,7 @@ function isActive(id: PageId, children: PageId[] = []): boolean {
   <!-- Mobile menu -->
   <nav id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200" aria-label="Mobile navigation">
     <div class="px-4 py-3 space-y-1">
-      {mainNav.map(({ id, labelKey, children = [] }) => (
+      {mainNav.map(({ id, labelKey, children = [], showParentInDropdown }) => (
         <div>
           <!-- Section header (links to top-level page) -->
           <a
@@ -118,6 +132,19 @@ function isActive(id: PageId, children: PageId[] = []): boolean {
           <!-- Children -->
           {children.length > 0 && (
             <div class="ml-4 space-y-1 mb-2">
+              {showParentInDropdown && (
+                <a
+                  href={getLocalizedUrl(locale, id)}
+                  class:list={[
+                    'block px-3 py-1.5 rounded-md text-sm transition-colors',
+                    pageId === id
+                      ? 'bg-accent-50 text-accent-700'
+                      : 'text-gray-600 hover:bg-gray-100 hover:text-primary-500',
+                  ]}
+                >
+                  {t(locale, `nav.${id}`)}
+                </a>
+              )}
               {children.map((childId) => (
                 <a
                   href={getLocalizedUrl(locale, childId)}

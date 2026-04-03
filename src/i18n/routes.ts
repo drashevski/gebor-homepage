@@ -65,13 +65,15 @@ export type NavItem = {
   /** Override the nav label (e.g. show "Проекти" for the portfolio page) */
   labelKey?: string;
   children?: PageId[];
+  /** If true, the parent page itself appears as the first item in the dropdown */
+  showParentInDropdown?: boolean;
 };
 
 export const mainNav: NavItem[] = [
   { id: 'home',         labelKey: 'nav.mainHome',         children: ['about', 'team', 'references', 'gallery'] },
-  { id: 'services',                                        children: ['renovation', 'turnkey', 'assessment'] },
-  { id: 'portfolio',    labelKey: 'nav.mainProjects',      children: ['shawl-house', 'current-projects'] },
-  { id: 'construction', labelKey: 'nav.mainConstruction',  children: ['construction-engineering', 'geb2d', 'downloads'] },
+  { id: 'services',     labelKey: 'nav.mainServices',        children: ['renovation', 'turnkey', 'assessment'],              showParentInDropdown: true },
+  { id: 'portfolio',    labelKey: 'nav.mainProjects',      children: ['shawl-house', 'current-projects'],                  showParentInDropdown: true },
+  { id: 'construction', labelKey: 'nav.mainConstruction',  children: ['construction-engineering', 'geb2d', 'downloads'],   showParentInDropdown: true },
   { id: 'contact',      labelKey: 'nav.mainContact',       children: ['career', 'partners'] },
 ];
 
