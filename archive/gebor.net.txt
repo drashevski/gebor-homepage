@@ -1,0 +1,72 @@
+;;
+;; Domain:     gebor.net.
+;; Exported:   2026-04-03 19:49:49
+;;
+;; This file is intended for use for informational and archival
+;; purposes ONLY and MUST be edited before use on a production
+;; DNS server.  In particular, you must:
+;;   -- update the SOA record with the correct authoritative name server
+;;   -- update the SOA record with the contact e-mail address information
+;;   -- update the NS record(s) with the authoritative name servers for this domain.
+;;
+;; For further information, please consult the BIND documentation
+;; located on the following website:
+;;
+;; http://www.isc.org/
+;;
+;; And RFC 1035:
+;;
+;; http://www.ietf.org/rfc/rfc1035.txt
+;;
+;; Please note that we do NOT offer technical support for any use
+;; of this zone data, the BIND name server, or any other third-party
+;; DNS software.
+;;
+;; Use at your own risk.
+;; SOA Record
+gebor.net	3600	IN	SOA	bella.ns.cloudflare.com. dns.cloudflare.com. 2052691238 10000 2400 604800 3600
+
+;; NS Records
+gebor.net.	86400	IN	NS	bella.ns.cloudflare.com.
+gebor.net.	86400	IN	NS	yisroel.ns.cloudflare.com.
+
+;; A Records
+autoconfig.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+autodiscover.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+cpanel.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+cpcalendars.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+cpcontacts.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+ftp.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+localhost.gebor.net.	1	IN	A	127.0.0.1 ; cf_tags=cf-proxied:false
+webdisk.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+webmail.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+whm.gebor.net.	1	IN	A	91.215.216.56 ; cf_tags=cf-proxied:true
+
+;; CNAME Records
+imap.gebor.net.	1	IN	CNAME	mail.gebor.net. ; cf_tags=cf-proxied:true
+mail.gebor.net.	1	IN	CNAME	gebor.net. ; cf_tags=cf-proxied:true
+pop3.gebor.net.	1	IN	CNAME	mail.gebor.net. ; cf_tags=cf-proxied:true
+pop.gebor.net.	1	IN	CNAME	mail.gebor.net. ; cf_tags=cf-proxied:true
+smtp.gebor.net.	1	IN	CNAME	mail.gebor.net. ; cf_tags=cf-proxied:true
+www.gebor.net.	1	IN	CNAME	gebor.net. ; cf_tags=cf-proxied:true
+
+;; MX Records
+gebor.net.	1	IN	MX	0 gebor.net.
+
+;; SRV Records
+_autodiscover._tcp.gebor.net.	1	IN	SRV	0 0 443 cpanelemaildiscovery.cpanel.net.
+_caldavs._tcp.gebor.net.	1	IN	SRV	0 0 2080 poseidon.icnhost.net.
+_caldav._tcp.gebor.net.	1	IN	SRV	0 0 2079 poseidon.icnhost.net.
+_carddavs._tcp.gebor.net.	1	IN	SRV	0 0 2080 poseidon.icnhost.net.
+_carddav._tcp.gebor.net.	1	IN	SRV	0 0 2079 poseidon.icnhost.net.
+
+;; TXT Records
+_acme-challenge.gebor.net.	1	IN	TXT	"c2Kqvu8ybOZKSWz9iic4JBc4WhO8eOv0zVRFmzMmcXw"
+_caldavs._tcp.gebor.net.	1	IN	TXT	"path=/"
+_caldav._tcp.gebor.net.	1	IN	TXT	"path=/"
+_carddavs._tcp.gebor.net.	1	IN	TXT	"path=/"
+_carddav._tcp.gebor.net.	1	IN	TXT	"path=/"
+_cpanel-dcv-test-record.gebor.net.	1	IN	TXT	"_cpanel-dcv-test-record=pMXldMZohjhqeN7QXilrUXN_AyeN3zvwSV32GLofuwBuJJ5bmR4LcBJyvyLiPcKV"
+default._domainkey.gebor.net.	1	IN	TXT	"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzTNMdGxisEX9K/VzuzgwRMP/8tu4MFCNMrlOYnkYOHa9to3jOkoAHEnbgDCnmBo1fRWKZpzAEx6rzUHcU54j0BxYN9DcDEEr/5q2RxB8/76XaVMTABHEFVB7/BiSKMeyp3fRpdXGljN32HhrqV4gddpqz60RiMT0BZBmanyn37t/F6UY2n4EKdgrIceAbvkpI" "VoiFxNZzhEshDNTS7J3kyMz0BsA3Gw52eRFnsyvKjcJuiXaKpg5LK7nRQTlr+qUMXKOTRMWE73+RlkZXeeGPMNpj0feypJwCve6YSghgTOtQG/5NhijltMvZQK8kc1RlNXBmq/IUJf1PRKuGchWkQIDAQAB;"
+gebor.net.	1	IN	TXT	"v=spf1 +a +mx +ip4:78.142.50.123 +ip4:79.124.30.124 +include:smtp-out.spf.superhosting.bg +include:poseidon.spf.superhosting.bg +ip4:195.191.148.251 +include:_spf.cmailpro.net +ip4:91.215.216.56 +ip4:5.104.171.107 ~all"
