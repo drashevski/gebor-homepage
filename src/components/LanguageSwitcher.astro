@@ -1,0 +1,32 @@
+---
+import { getLocalizedUrl } from '../utils/i18n';
+import type { Locale, PageId } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  pageId: PageId;
+}
+
+const { locale, pageId } = Astro.props;
+const locales: Locale[] = ['bg', 'de', 'en'];
+---
+
+<nav aria-label="Language switcher" class="flex items-center gap-1 text-sm">
+  {locales.map((l, i) => (
+    <>
+      {i > 0 && <span class="text-gray-400">|</span>}
+      <a
+        href={getLocalizedUrl(l, pageId)}
+        class:list={[
+          'px-1 py-0.5 font-medium uppercase transition-colors',
+          l === locale
+            ? 'text-accent-500 font-bold'
+            : 'text-gray-600 hover:text-primary-500',
+        ]}
+        aria-current={l === locale ? 'true' : undefined}
+      >
+        {l}
+      </a>
+    </>
+  ))}
+</nav>

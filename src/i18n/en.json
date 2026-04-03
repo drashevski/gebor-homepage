@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "home": "Home",
+    "mainHome": "Home",
+    "about": "About Us",
+    "team": "Team",
+    "references": "References",
+    "gallery": "Gallery",
+    "services": "Consulting",
+    "mainProjects": "Projects",
+    "renovation": "Redevelopment",
+    "turnkey": "Turnkey Building",
+    "assessment": "Technical Report",
+    "portfolio": "Portfolio",
+    "shawl-house": "Passive House",
+    "current-projects": "Current Projects",
+    "mainConstruction": "Construction",
+    "construction": "Sustainable Development",
+    "construction-engineering": "Civil Engineering",
+    "geb2d": "GEB2D",
+    "downloads": "Downloads",
+    "mainContact": "Contact",
+    "contact": "Contact",
+    "career": "Career",
+    "partners": "Partners"
+  },
+  "footer": {
+    "copyright": "© {year} GEBOR OOD. All rights reserved.",
+    "address": "Beli brezi, ul. Tsarevo selo № 2, office № 4, 1612 Sofia, Bulgaria",
+    "phone": "(+359 2) 850 92 99",
+    "email": "gebor.gb@gmail.com"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send",
+    "success": "Message sent successfully!",
+    "error": "Error sending message. Please try again."
+  },
+  "common": {
+    "readMore": "Read more",
+    "backToHome": "Back to home",
+    "pageNotFound": "Page not found"
+  }
+}

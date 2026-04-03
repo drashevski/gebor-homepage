@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; body: string[] }> = {
+  bg: {
+    title: 'GEB2D — Програма за МКЕ анализ — ГЕБОР ООД',
+    description: 'GEB2D е специализирана програма за двумерен анализ по метода на крайните елементи, разработена от ГЕБОР ООД.',
+    heading: 'GEB2D — МКЕ анализ',
+    body: [
+      'GEB2D е специализиран софтуер за двумерен конструктивен анализ по метода на крайните елементи (МКЕ), разработен от специалистите на ГЕБОР ООД.',
+      'Програмата позволява моделиране и изчисляване на равнинни конструкции — греди, рамки, плочи и черупки. Поддържа различни типове крайни елементи и материали, включително стоманобетон, стомана и дърво.',
+      'GEB2D се използва активно в практиката на фирмата за верификация на конструктивни проекти и анализ на специфични конструктивни задачи.',
+      'За повече информация относно техническите характеристики и лицензиране — свържете се с нас.',
+    ],
+  },
+  de: {
+    title: 'GEB2D — FEM-Analyseprogramm — GEBOR OOD',
+    description: 'GEB2D ist ein spezialisiertes Programm für zweidimensionale Finite-Elemente-Analysen, entwickelt von GEBOR OOD.',
+    heading: 'GEB2D — FEM-Analyse',
+    body: [
+      'GEB2D ist eine spezialisierte Software für zweidimensionale Tragwerksanalysen mit der Finite-Elemente-Methode (FEM), entwickelt von den Fachleuten bei GEBOR OOD.',
+      'Das Programm ermöglicht die Modellierung und Berechnung ebener Strukturen — Balken, Rahmen, Platten und Schalen. Es unterstützt verschiedene Typen von finiten Elementen und Materialien, darunter Stahlbeton, Stahl und Holz.',
+      'GEB2D wird in der Praxis des Unternehmens aktiv zur Verifikation von Tragwerksplanungen und zur Analyse spezifischer Aufgabenstellungen eingesetzt.',
+      'Für weitere Informationen zu technischen Eigenschaften und Lizenzierung — kontaktieren Sie uns.',
+    ],
+  },
+  en: {
+    title: 'GEB2D — FEM Analysis Software — GEBOR OOD',
+    description: 'GEB2D is a specialised program for two-dimensional finite element analysis, developed by GEBOR OOD.',
+    heading: 'GEB2D — FEM Analysis',
+    body: [
+      'GEB2D is a specialised software for two-dimensional structural analysis using the finite element method (FEM), developed by the specialists at GEBOR OOD.',
+      'The program enables modelling and calculation of planar structures — beams, frames, slabs and shells. It supports various types of finite elements and materials, including reinforced concrete, steel and timber.',
+      'GEB2D is actively used in the company\'s practice for verifying structural designs and analysing specific structural problems.',
+      'For more information on technical specifications and licensing — contact us.',
+    ],
+  },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="geb2d">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+      <div class="space-y-4 text-gray-700 leading-relaxed max-w-2xl">
+        {c.body.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

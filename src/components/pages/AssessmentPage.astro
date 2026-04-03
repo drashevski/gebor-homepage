@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; body: string[] }> = {
+  bg: {
+    title: 'Технически оценки — ГЕБОР ООД',
+    description: 'ГЕБОР ООД предлага технически оценки и експертизи на сгради и конструкции. Сертифицирани специалисти с дългогодишен опит.',
+    heading: 'Технически оценки',
+    body: [
+      'ГЕБОР ООД разполага с квалифицирани специалисти за изготвяне на технически оценки и експертизи на строителни обекти — жилищни и обществени сгради, промишлени обекти и инфраструктурни съоръжения.',
+      'Предлагаме оценки на техническото състояние на сгради, конструктивни анализи и становища, оценки за съответствие с нормативните изисквания за безопасност и носимоспособност.',
+      'Нашите технически доклади са изготвени в съответствие с действащите български и европейски норми и стандарти. Документацията е пригодена за нуждите на банкови институции, застрахователни дружества и административни органи.',
+      'За повече информация и запитвания — свържете се с нас.',
+    ],
+  },
+  de: {
+    title: 'Technische Gutachten — GEBOR OOD',
+    description: 'GEBOR OOD bietet technische Gutachten und Expertisen für Gebäude und Bauwerke. Qualifizierte Fachleute mit langjähriger Erfahrung.',
+    heading: 'Technische Gutachten',
+    body: [
+      'GEBOR OOD verfügt über qualifizierte Fachleute für die Erstellung technischer Gutachten und Expertisen für Bauobjekte — Wohn- und Gewerbegebäude, Industrieanlagen und Infrastruktureinrichtungen.',
+      'Wir bieten Beurteilungen des technischen Zustands von Gebäuden, Konstruktionsanalysen und Stellungnahmen sowie Bewertungen zur Einhaltung der normativen Anforderungen an Sicherheit und Tragfähigkeit.',
+      'Unsere technischen Berichte werden in Übereinstimmung mit den geltenden bulgarischen und europäischen Normen und Standards erstellt. Die Dokumentation ist auf die Bedürfnisse von Bankinstituten, Versicherungsgesellschaften und Verwaltungsbehörden zugeschnitten.',
+      'Für weitere Informationen und Anfragen — kontaktieren Sie uns.',
+    ],
+  },
+  en: {
+    title: 'Technical Reports & Assessments — GEBOR OOD',
+    description: 'GEBOR OOD provides technical assessments and expert reports for buildings and structures. Qualified specialists with long-standing experience.',
+    heading: 'Technical Reports & Assessments',
+    body: [
+      'GEBOR OOD has qualified specialists for preparing technical assessments and expert reports for construction sites — residential and public buildings, industrial facilities and infrastructure structures.',
+      'We offer assessments of the technical condition of buildings, structural analyses and opinions, and evaluations of compliance with regulatory requirements for safety and load-bearing capacity.',
+      'Our technical reports are prepared in accordance with applicable Bulgarian and European standards. The documentation is adapted for the needs of banking institutions, insurance companies and administrative bodies.',
+      'For more information and enquiries — contact us.',
+    ],
+  },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="assessment">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+          <div class="space-y-4 text-gray-700 leading-relaxed">
+            {c.body.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div>
+          <img src="/images/sections/construction.jpg" alt="Technical assessment" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

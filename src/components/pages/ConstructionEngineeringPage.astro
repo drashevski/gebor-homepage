@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; body: string[] }> = {
+  bg: {
+    title: 'Строително инженерство — ГЕБОР ООД',
+    description: 'ГЕБОР ООД предлага пълен спектър от строително-инженерни услуги — проектиране, надзор и изпълнение на конструкции.',
+    heading: 'Строително инженерство',
+    body: [
+      'ГЕБОР ООД предлага цялостни услуги в областта на строителното инженерство — от проектиране на конструкции и фундаменти до ръководство и надзор на строителните работи.',
+      'Нашите инженери имат дългогодишен опит в проектирането и изпълнението на стоманобетонни, стоманени и дървени конструкции за жилищни, обществени и промишлени сгради.',
+      'Предлагаме инженерни консултации, оценки на съществуващи конструкции, изготвяне на конструктивни проекти и технически надзор по време на строителството.',
+      'Разполагаме с модерен софтуер за моделиране и изчисляване на конструкции, включително метода на крайните елементи (МКЕ).',
+    ],
+  },
+  de: {
+    title: 'Bauingenieurwesen — GEBOR OOD',
+    description: 'GEBOR OOD bietet ein vollständiges Spektrum an bauingenieurwissenschaftlichen Dienstleistungen — Planung, Überwachung und Ausführung von Konstruktionen.',
+    heading: 'Bauingenieurwesen',
+    body: [
+      'GEBOR OOD bietet umfassende Dienstleistungen im Bereich Bauingenieurwesen — von der Konstruktions- und Fundamentplanung bis zur Bauleitung und Bauüberwachung.',
+      'Unsere Ingenieure verfügen über langjährige Erfahrung in der Planung und Ausführung von Stahlbeton-, Stahl- und Holzkonstruktionen für Wohn-, Gewerbe- und Industriegebäude.',
+      'Wir bieten Ingenieurberatung, Beurteilungen bestehender Konstruktionen, Erstellung von Tragwerksplanungen und technische Überwachung während der Bauphase an.',
+      'Wir verfügen über moderne Software zur Modellierung und Berechnung von Konstruktionen, einschließlich der Finite-Elemente-Methode (FEM).',
+    ],
+  },
+  en: {
+    title: 'Civil Engineering — GEBOR OOD',
+    description: 'GEBOR OOD offers a full range of civil engineering services — design, supervision and construction of structures.',
+    heading: 'Civil Engineering',
+    body: [
+      'GEBOR OOD offers comprehensive civil engineering services — from structural and foundation design to construction management and supervision.',
+      'Our engineers have extensive experience in the design and construction of reinforced concrete, steel and timber structures for residential, public and industrial buildings.',
+      'We offer engineering consultancy, assessments of existing structures, preparation of structural designs, and technical supervision during construction.',
+      'We use modern software for structural modelling and calculation, including the finite element method (FEM).',
+    ],
+  },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="construction-engineering">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+          <div class="space-y-4 text-gray-700 leading-relaxed">
+            {c.body.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div>
+          <img src="/images/sections/construction.jpg" alt="Civil engineering" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

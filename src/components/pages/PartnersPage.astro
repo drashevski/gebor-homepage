@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; intro: string }> = {
+  bg: {
+    title: 'Партньори — ГЕБОР ООД',
+    description: 'ГЕБОР ООД работи с надеждни партньори в строителния бранш.',
+    heading: 'Партньори',
+    intro: 'ГЕБОР ООД изгражда дългосрочни партньорски отношения с надеждни фирми и организации в строителния бранш.',
+  },
+  de: {
+    title: 'Partner — GEBOR OOD',
+    description: 'GEBOR OOD arbeitet mit zuverlässigen Partnern in der Baubranche.',
+    heading: 'Partner',
+    intro: 'GEBOR OOD pflegt langfristige Partnerschaften mit zuverlässigen Unternehmen und Organisationen in der Baubranche.',
+  },
+  en: {
+    title: 'Partners — GEBOR OOD',
+    description: 'GEBOR OOD works with reliable partners in the construction industry.',
+    heading: 'Partners',
+    intro: 'GEBOR OOD builds long-term partnerships with reliable companies and organisations in the construction industry.',
+  },
+};
+
+type Partner = {
+  name: string;
+  url?: string;
+  logo?: string;
+  desc: Record<Locale, string>;
+};
+
+const partners: Partner[] = [
+  {
+    name: 'Hechinger Bau GmbH',
+    url: 'http://www.max-hechinger.de/hechinger-bau',
+    logo: '/images/partners/hechinger.jpg',
+    desc: {
+      bg: 'Германска строителна компания, с която ГЕБОР ООД реализира строителен проект в Инголщат, Бавария.',
+      de: 'Deutsches Bauunternehmen, mit dem GEBOR OOD ein Bauprojekt in Ingolstadt, Bayern, realisiert.',
+      en: 'German construction company with which GEBOR OOD is realising a construction project in Ingolstadt, Bavaria.',
+    },
+  },
+  {
+    name: 'STOBIS',
+    url: 'http://stobis.bg/',
+    logo: '/images/partners/stobis.png',
+    desc: {
+      bg: 'Партньор на ГЕБОР ООД в областта на строителството и доставката на строителни материали.',
+      de: 'Partner von GEBOR OOD im Bereich Bau und Baustofflieferung.',
+      en: 'Partner of GEBOR OOD in construction and building materials supply.',
+    },
+  },
+  {
+    name: 'КСтрой / KStroi',
+    url: 'http://kstroi.com/',
+    logo: '/images/partners/kstroi.png',
+    desc: {
+      bg: 'Строителна компания — партньор на ГЕБОР ООД.',
+      de: 'Bauunternehmen — Partner von GEBOR OOD.',
+      en: 'Construction company — partner of GEBOR OOD.',
+    },
+  },
+  {
+    name: 'KSB',
+    logo: '/images/partners/ksb.png',
+    desc: {
+      bg: 'Партньор на ГЕБОР ООД.',
+      de: 'Partner von GEBOR OOD.',
+      en: 'Partner of GEBOR OOD.',
+    },
+  },
+  {
+    name: 'FERAL',
+    desc: {
+      bg: 'Партньор на ГЕБОР ООД.',
+      de: 'Partner von GEBOR OOD.',
+      en: 'Partner of GEBOR OOD.',
+    },
+  },
+  {
+    name: 'Петров, Тасков и Сие',
+    desc: {
+      bg: 'Партньор на ГЕБОР ООД.',
+      de: 'Partner von GEBOR OOD.',
+      en: 'Partner of GEBOR OOD.',
+    },
+  },
+];
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="partners">
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-4">{c.heading}</h1>
+      <p class="text-gray-600 leading-relaxed mb-10">{c.intro}</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {partners.map((partner) => (
+          <div class="bg-white border border-gray-200 rounded-xl p-6 flex flex-col gap-4 hover:shadow-md transition-shadow">
+            {partner.logo ? (
+              <div class="h-16 flex items-center">
+                <img src={partner.logo} alt={partner.name} class="max-h-14 max-w-full object-contain" loading="lazy" />
+              </div>
+            ) : (
+              <div class="h-16 flex items-center">
+                <span class="text-xl font-heading font-bold text-primary-500">{partner.name}</span>
+              </div>
+            )}
+            <div>
+              {partner.logo && <p class="font-semibold text-primary-500 mb-1">{partner.name}</p>}
+              <p class="text-sm text-gray-600">{partner.desc[locale]}</p>
+            </div>
+            {partner.url && (
+              <a href={partner.url} target="_blank" rel="noopener noreferrer"
+                 class="mt-auto text-sm text-accent-600 hover:text-accent-700 font-medium transition-colors">
+                {partner.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} →
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

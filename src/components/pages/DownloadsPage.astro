@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; intro: string; noFiles: string }> = {
+  bg: {
+    title: 'Изтегляния — ГЕБОР ООД',
+    description: 'Документи и файлове за изтегляне от ГЕБОР ООД.',
+    heading: 'Изтегляния',
+    intro: 'Тук можете да намерите документи, брошури и файлове, предоставени от ГЕБОР ООД за изтегляне.',
+    noFiles: 'В момента няма налични файлове за изтегляне.',
+  },
+  de: {
+    title: 'Downloads — GEBOR OOD',
+    description: 'Dokumente und Dateien zum Herunterladen von GEBOR OOD.',
+    heading: 'Downloads',
+    intro: 'Hier finden Sie Dokumente, Broschüren und Dateien, die von GEBOR OOD zum Download bereitgestellt werden.',
+    noFiles: 'Derzeit sind keine Dateien zum Herunterladen verfügbar.',
+  },
+  en: {
+    title: 'Downloads — GEBOR OOD',
+    description: 'Documents and files for download from GEBOR OOD.',
+    heading: 'Downloads',
+    intro: 'Here you can find documents, brochures and files provided by GEBOR OOD for download.',
+    noFiles: 'No files are currently available for download.',
+  },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="downloads">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+      <p class="text-gray-700 leading-relaxed mb-10">{c.intro}</p>
+      <div class="bg-gray-50 border border-gray-200 rounded-xl p-8 text-center text-gray-500">
+        {c.noFiles}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

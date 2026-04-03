@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../utils/i18n';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const content: Record<string, { title: string; description: string; intro: string }> = {
+  bg: {
+    title: 'Екип — ГЕБОР ООД',
+    description: 'Запознайте се с екипа на ГЕБОР ООД — директори, архитекти и IT специалисти.',
+    intro: 'Хората, заети в ГЕБОР, се считат за стратегически най-важния ресурс на компанията за постигане на целите. ГЕБОР насърчава иновативното и творческото мислене, като едновременно с това изисква от всички служители да поддържат високи стандарти на работа.',
+  },
+  de: {
+    title: 'Mitarbeiter — GEBOR OOD',
+    description: 'Lernen Sie das Team von GEBOR OOD kennen — Geschäftsführer, Architekten und IT-Experten.',
+    intro: 'Die bei GEBOR beschäftigten Menschen werden als die strategisch wichtigste Unternehmensressource zur Erreichung der Unternehmensziele betrachtet. GEBOR fördert innovatives und kreatives Denken und erfordert gleichzeitig von allen Mitarbeitern die Einhaltung hoher Arbeitsstandards.',
+  },
+  en: {
+    title: 'Team — GEBOR OOD',
+    description: 'Meet the GEBOR OOD team — directors, architects, and IT specialists.',
+    intro: 'People employed at GEBOR are considered the strategically most important company resource for achieving organisational objectives. GEBOR encourages innovative and creative thinking while requiring all staff to maintain elevated work standards.',
+  },
+};
+
+type TeamMember = {
+  name: string;
+  role: string;
+  desc: string;
+  photo: string;
+};
+
+const management: Record<string, TeamMember[]> = {
+  bg: [
+    { name: 'Борислав Рашевски', role: 'Управител', desc: 'Работи в строителството от 1979 г. Преди основаването на дружеството е ръководил инженерното направление при завършването на над 1 200 апартамента.', photo: '/images/team/1_Borislav_Rashevski.png' },
+    { name: 'Георги Христов', role: 'Управител', desc: 'Опит в строителството от 1984 г. Ръководи инженерния надзор за същия портфолио от апартаменти преди създаването на компанията.', photo: '/images/team/2_Georgi_Hristov.png' },
+  ],
+  de: [
+    { name: 'Borislav Rashevski', role: 'Geschäftsführer', desc: 'Tätig im Bauwesen seit 1979. Vor der Unternehmensgründung im Oktober 1992 leitete er die ingenieurtechnische Ausrichtung bei der Fertigstellung von über 1.200 Wohnungen.', photo: '/images/team/1_Borislav_Rashevski.png' },
+    { name: 'Georgi Hristov', role: 'Geschäftsführer', desc: 'Erfahrung im Bauwesen seit 1984. Leitete die ingenieurtechnische Bauaufsicht für dasselbe Wohnbauprojekt vor der Unternehmensgründung.', photo: '/images/team/2_Georgi_Hristov.png' },
+  ],
+  en: [
+    { name: 'Borislav Rashevski', role: 'Manager', desc: 'Working in construction since 1979. Before founding the company in October 1992, he oversaw engineering direction for the completion of over 1,200 apartments.', photo: '/images/team/1_Borislav_Rashevski.png' },
+    { name: 'Georgi Hristov', role: 'Manager', desc: 'Construction industry experience dating to 1984. Led engineering oversight for the same apartment development portfolio prior to company establishment.', photo: '/images/team/2_Georgi_Hristov.png' },
+  ],
+};
+
+const staff: Record<string, TeamMember[]> = {
+  bg: [
+    { name: 'Милан Рашевски', role: 'Консултант архитект', desc: 'Дипл. инж. архитект. Специализирал в Технически университет Аахен, Политехнически университет Валенсия и ГЕБОР ООД.', photo: '/images/team/3_Milan_Rashevski.png' },
+    { name: 'Диян Рашевски', role: 'Софтуерна поддръжка', desc: 'Отговаря за софтуерната поддръжка и дигиталната инфраструктура на компанията.', photo: '/images/team/4_Diyan_Rashevski.png' },
+  ],
+  de: [
+    { name: 'Milan Rashevski', role: 'Berater Architekt', desc: 'Dipl.-Ing. Architekt. Spezialisiert an der TU Aachen, der Polytechnischen Universität Valencia und bei GEBOR OOD.', photo: '/images/team/3_Milan_Rashevski.png' },
+    { name: 'Diyan Rashevski', role: 'IT Berater', desc: 'Verantwortlich für Software-Support und digitale Infrastruktur des Unternehmens.', photo: '/images/team/4_Diyan_Rashevski.png' },
+  ],
+  en: [
+    { name: 'Milan Rashevski', role: 'Consulting Architect', desc: 'Dipl. Eng. Architect. Specialised at Technical University Aachen, Polytechnic University Valencia, and GEBOR OOD.', photo: '/images/team/3_Milan_Rashevski.png' },
+    { name: 'Diyan Rashevski', role: 'IT Support', desc: 'Responsible for software support and digital infrastructure of the company.', photo: '/images/team/4_Diyan_Rashevski.png' },
+  ],
+};
+
+const mgmtLabel: Record<string, string> = { bg: 'Управители', de: 'Geschäftsführung', en: 'Management' };
+const staffLabel: Record<string, string> = { bg: 'Специалисти', de: 'Fachpersonal', en: 'Professional Staff' };
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="team">
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-16">
+        <div class="lg:col-span-2">
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{t(locale, 'nav.team')}</h1>
+          <p class="text-lg text-gray-600 leading-relaxed">{c.intro}</p>
+        </div>
+        <div>
+          <img src="/images/sections/team.jpg" alt="GEBOR team" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Management -->
+      <h2 class="text-2xl font-heading font-bold text-primary-500 mb-6">{mgmtLabel[locale]}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        {management[locale].map((member) => (
+          <div class="flex gap-5 bg-gray-50 rounded-xl p-6">
+            <img src={member.photo} alt={member.name} class="w-16 h-16 rounded-full object-cover shrink-0" loading="lazy" />
+            <div>
+              <h3 class="text-lg font-heading font-bold text-primary-500">{member.name}</h3>
+              <p class="text-accent-500 font-medium text-sm mb-2">{member.role}</p>
+              <p class="text-gray-600 text-sm leading-relaxed">{member.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Staff -->
+      <h2 class="text-2xl font-heading font-bold text-primary-500 mb-6">{staffLabel[locale]}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {staff[locale].map((member) => (
+          <div class="flex gap-5 bg-gray-50 rounded-xl p-6">
+            <img src={member.photo} alt={member.name} class="w-16 h-16 rounded-full object-cover shrink-0" loading="lazy" />
+            <div>
+              <h3 class="text-lg font-heading font-bold text-primary-500">{member.name}</h3>
+              <p class="text-accent-600 font-medium text-sm mb-2">{member.role}</p>
+              <p class="text-gray-600 text-sm leading-relaxed">{member.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

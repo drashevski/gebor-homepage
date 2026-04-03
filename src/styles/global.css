@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary - Charcoal (from logo) */
+  --color-primary-50: #f6f6f6;
+  --color-primary-100: #ebebeb;
+  --color-primary-200: #d4d4d4;
+  --color-primary-300: #adadad;
+  --color-primary-400: #787878;
+  --color-primary-500: #2d2d2d;
+  --color-primary-600: #242424;
+  --color-primary-700: #1a1a1a;
+  --color-primary-800: #111111;
+  --color-primary-900: #080808;
+
+  /* Accent - Logo Yellow */
+  --color-accent-50: #fffde7;
+  --color-accent-100: #fff9c4;
+  --color-accent-200: #fff380;
+  --color-accent-300: #ffe033;
+  --color-accent-400: #f5c400;
+  --color-accent-500: #d4a800;
+  --color-accent-600: #a88500;
+  --color-accent-700: #7a6100;
+  --color-accent-800: #4f3e00;
+  --color-accent-900: #2e2400;
+
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-body);
+  color: #1a202c;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}

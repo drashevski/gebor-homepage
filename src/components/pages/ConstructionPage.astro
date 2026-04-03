@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../utils/i18n';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const content: Record<string, { title: string; description: string; heading: string; body: string[] }> = {
+  bg: {
+    title: 'Устойчиво развитие — ГЕБОР ООД',
+    description: 'Нискоенергийно и пасивно строителство, ВЕИ и устойчиво развитие от ГЕБОР ООД.',
+    heading: 'Устойчиво развитие',
+    body: [
+      'Строителният сектор в Европейския съюз е отговорен за повече от 40% от CO₂ емисиите. Директиви 2002/91/CE и 2010/31/EU на ЕС въведоха нови изисквания за енергийни спестявания и ефективност на сградите в рамките на плана 20-20-20.',
+      'България осъзнава потенциала за енергийни спестявания в строителството от края на 90-те години, изисквайки от новите сгради прилагането на мерки, намаляващи топлинните загуби.',
+      'Специалистите на ГЕБОР ООД притежават богат опит в строителството на енергийно ефективни сгради. Компанията прилага методи, включващи активиране на строителни елементи, топлинен капацитет и високоефективни въздушни топлообменници.',
+      'Последните проекти включват децентрализирано производство на енергия от фотоволтаични системи и вятърни генератори, плюс използване на биомаса от слънчогледови семки, дървени пелети и техни деривати.',
+      'Фирмата се стреми да отговори на строгите енергийни стандарти като сертификация на пасивни сгради и стандарти за сгради с почти нулево потребление на енергия съгласно Директива 2010/31/EU. Подготвят се анализи на жизнения цикъл, вземайки предвид икономическите фактори.',
+      'Дружеството поема отговорността за насърчаване на екологичното съзнание сред клиентите чрез приложение на енергийна ефективност и ВЕИ за постигане на устойчиво развитие.',
+    ],
+  },
+  de: {
+    title: 'Nachhaltige Entwicklung — GEBOR OOD',
+    description: 'Niedrigenergie- und Passivbau, erneuerbare Energien und nachhaltige Entwicklung von GEBOR OOD.',
+    heading: 'Nachhaltige Entwicklung',
+    body: [
+      'Der Bausektor in der Europäischen Union ist für mehr als 40 % der CO₂-Emissionen verantwortlich. Die EU-Richtlinien 2002/91/EG und 2010/31/EU legen neue Anforderungen für Energieeinsparungen und Gebäudeeffizienz im Rahmen des 20-20-20-Plans fest.',
+      'Bulgarien erkennt das Potenzial der Energieeinsparung im Bauwesen seit Ende der 1990er Jahre und verlangt von Neubauten Maßnahmen zur Reduzierung von Wärmeverlusten.',
+      'Die Spezialisten von GEBOR OOD verfügen über umfangreiche Erfahrung im Bau energieeffizienter Gebäude. Das Unternehmen wendet Methoden an, die Bauteilaktivierung, Wärmekapazität und hocheffiziente Luftwärmetauscher umfassen.',
+      'Jüngste Projekte umfassen dezentrale Energieerzeugung durch Photovoltaik und Windgeneratoren sowie Nutzung von Biomasse aus Sonnenblumenkernschrot, Holzpellets und deren Derivaten.',
+      'Das Unternehmen strebt strenge Energiestandards an, darunter die Zertifizierung als Passivhaus und Nahezu-Null-Energie-Häuser gemäß Richtlinie 2010/31/EU. Lebenszyklusanalysen werden unter Berücksichtigung wirtschaftlicher Faktoren erstellt.',
+      'GEBOR OOD übernimmt Verantwortung für die Förderung des Umweltbewusstseins bei Kunden durch Energieeffizienz und erneuerbare Energien zur Förderung nachhaltiger Entwicklung.',
+    ],
+  },
+  en: {
+    title: 'Sustainable Development — GEBOR OOD',
+    description: 'Low-energy and passive construction, renewable energy and sustainable development by GEBOR OOD.',
+    heading: 'Sustainable Development',
+    body: [
+      'The construction sector in the European Union is responsible for more than 40% of CO₂ emissions. EU Directives 2002/91/EC and 2010/31/EU established new requirements for energy savings and building efficiency within the EU\'s 20-20-20 plan.',
+      'Bulgaria has recognised the potential of energy conservation in construction since the late 1990s, requiring new buildings to incorporate measures reducing heat loss.',
+      'GEBOR OOD specialists possess extensive experience building energy-efficient structures. The company applies methods involving thermal mass activation, heat capacity systems, and high-efficiency air heat exchangers.',
+      'Recent projects include decentralised energy production using photovoltaics and wind generators, plus biomass utilisation from sunflower seeds, wooden pellets, and other derivatives.',
+      'The firm aims to meet rigorous energy standards such as passive house certification and near-zero-energy house standards as defined by Directive 2010/31/EU. Life cycle assessments are prepared while considering economic factors.',
+      'The company emphasises responsibility for promoting environmental consciousness among clients through energy efficiency and renewable energy applications to advance sustainable development.',
+    ],
+  },
+};
+
+const highlights: Record<string, { icon: string; label: string }[]> = {
+  bg: [
+    { icon: '🏠', label: 'Пасивни сгради' },
+    { icon: '☀️', label: 'Фотоволтаични системи' },
+    { icon: '💨', label: 'Вятърна енергия' },
+    { icon: '🌿', label: 'Биомаса и ВЕИ' },
+  ],
+  de: [
+    { icon: '🏠', label: 'Passivhäuser' },
+    { icon: '☀️', label: 'Photovoltaik' },
+    { icon: '💨', label: 'Windenergie' },
+    { icon: '🌿', label: 'Biomasse & EE' },
+  ],
+  en: [
+    { icon: '🏠', label: 'Passive Houses' },
+    { icon: '☀️', label: 'Photovoltaics' },
+    { icon: '💨', label: 'Wind Energy' },
+    { icon: '🌿', label: 'Biomass & RES' },
+  ],
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="construction">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+          <!-- Highlight pills -->
+          <div class="flex flex-wrap gap-3 mb-8">
+            {highlights[locale].map((h) => (
+              <span class="flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">
+                {h.icon} {h.label}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div>
+          <img src="/images/sections/construction.jpg" alt="Sustainable construction" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="space-y-5 text-gray-700 leading-relaxed">
+        {c.body.map((p) => <p>{p}</p>)}
+      </div>
+
+      <!-- Energy image -->
+      <div class="mt-12">
+        <img src="/images/sections/energy.jpg" alt="Energy efficiency" class="rounded-xl shadow-md w-full max-h-64 object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

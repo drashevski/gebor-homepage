@@ -1,0 +1,17 @@
+---
+// Root page — redirect to Bulgarian (default locale)
+---
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0;url=/bg/" />
+    <script is:inline>
+      const lang = navigator.language?.slice(0, 2);
+      if (lang === 'de') window.location.replace('/de/');
+      else if (lang === 'en') window.location.replace('/en/');
+      else window.location.replace('/bg/');
+    </script>
+  </head>
+  <body></body>
+</html>

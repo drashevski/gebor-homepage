@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, {
+  title: string;
+  description: string;
+  heading: string;
+  subheading: string;
+  body: string[];
+  downloadLabel: string;
+  downloadNote: string;
+}> = {
+  bg: {
+    title: 'Портфолио — Дипл. инж. арх. Милан Рашевски',
+    description: 'Архитектурно портфолио на Дипл. инж. арх. Милан Рашевски — проекти от 2005 до 2011 г.',
+    heading: 'Портфолио',
+    subheading: 'Дипл. инж. арх. Милан Рашевски, 2005–2011',
+    body: [
+      'Портфолиото представя серия от проекти, разработвани в периода 2005–2011 г. по времето на студентските и архитектурни занимания. Проектите не са наредени хронологично, а по теми.',
+      'Проектите са разработвани в различни страни и на различни езици, поради което са представени в оригиналния им вид. При желание могат да бъдат разяснени допълнително или преведени.',
+      'Повечето от проектите са разработени в сътрудничество и под ръководството на студенти, преподаватели, архитекти и инженери.',
+      'Образование и опит: RWTH Аахен, Политехнически университет Валенсия, ГЕБОР ООД, Sektor ARCH, архитектурно бюро Antonio Aguayo Pérez, Intelec Ingenería.',
+    ],
+    downloadLabel: 'Изтегли портфолиото (PDF)',
+    downloadNote: 'Пълното портфолио е достъпно за изтегляне в PDF формат.',
+  },
+  de: {
+    title: 'Portfolio — Dipl.-Ing. Arch. Milan Rashevski',
+    description: 'Architekturportfolio von Dipl.-Ing. Arch. Milan Rashevski — Projekte aus den Jahren 2005 bis 2011.',
+    heading: 'Portfolio',
+    subheading: 'Dipl.-Ing. Arch. Milan Rashevski, 2005–2011',
+    body: [
+      'Das Portfolio präsentiert eine Reihe von Projekten, die im Zeitraum 2005–2011 während der Studien- und Berufstätigkeit entstanden sind. Die Projekte sind nicht chronologisch, sondern thematisch geordnet.',
+      'Da die Projekte in verschiedenen Ländern und Sprachen entstanden sind, werden sie in ihrer Originalform präsentiert. Bei Bedarf können einzelne Projekte erläutert oder übersetzt werden.',
+      'Die meisten Arbeiten entstanden in Zusammenarbeit mit und unter der Betreuung von Kommilitonen, Lehrenden, Architekten und Ingenieuren.',
+      'Ausbildung und Erfahrung: RWTH Aachen, Polytechnische Universität Valencia, GEBOR OOD, Sektor ARCH, Architekturbüro Antonio Aguayo Pérez, Intelec Ingenería.',
+    ],
+    downloadLabel: 'Portfolio herunterladen (PDF)',
+    downloadNote: 'Das vollständige Portfolio steht als PDF zum Download bereit.',
+  },
+  en: {
+    title: 'Portfolio — Dipl. Eng. Arch. Milan Rashevski',
+    description: 'Architectural portfolio of Dipl. Eng. Arch. Milan Rashevski — projects from 2005 to 2011.',
+    heading: 'Portfolio',
+    subheading: 'Dipl. Eng. Arch. Milan Rashevski, 2005–2011',
+    body: [
+      'The portfolio presents a series of projects developed between 2005 and 2011 during academic studies and professional practice. The projects are not arranged chronologically but organised by theme.',
+      'As many projects were completed across different countries and in various languages, they are presented in their original form. Details can be clarified and translations provided upon request.',
+      'Most of the works were developed in collaboration with and under the supervision of fellow students, teachers, architects and engineers.',
+      'Education and experience: RWTH Aachen, Polytechnical University of Valencia, GEBOR OOD, Sektor ARCH, architectural office of Antonio Aguayo Pérez, Intelec Ingenería.',
+    ],
+    downloadLabel: 'Download portfolio (PDF)',
+    downloadNote: 'The full portfolio is available for download in PDF format.',
+  },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="portfolio">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-1">{c.heading}</h1>
+      <p class="text-accent-600 font-medium mb-8">{c.subheading}</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-10">
+        <div class="space-y-4 text-gray-700 leading-relaxed">
+          {c.body.map((p) => <p>{p}</p>)}
+        </div>
+
+        <!-- SHAWL HOUSE preview from gallery -->
+        <div class="grid grid-cols-2 gap-2">
+          <img src="/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PERSPECTIVE1.jpg" alt="SHAWL HOUSE perspective" class="rounded-lg w-full object-cover aspect-video" loading="lazy" />
+          <img src="/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PERSPECTIVE2.jpg" alt="SHAWL HOUSE perspective 2" class="rounded-lg w-full object-cover aspect-video" loading="lazy" />
+          <img src="/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PLAN1.jpg" alt="SHAWL HOUSE plan" class="rounded-lg w-full object-cover aspect-video" loading="lazy" />
+          <img src="/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_SOUTH-ELEVATION.jpg" alt="SHAWL HOUSE elevation" class="rounded-lg w-full object-cover aspect-video" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- PDF download -->
+      <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 flex items-center gap-5">
+        <svg class="w-10 h-10 text-red-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM12 17l-4-4h2.5v-3h3v3H16l-4 4z"/>
+        </svg>
+        <div class="flex-1">
+          <p class="text-gray-700 mb-1">{c.downloadNote}</p>
+        </div>
+        <a href="/documents/portfolio.pdf" target="_blank"
+           class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-lg transition-colors text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          {c.downloadLabel}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

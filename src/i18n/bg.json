@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "home": "Начало",
+    "mainHome": "Начало",
+    "about": "За дружеството",
+    "team": "Екип",
+    "references": "Референции",
+    "equipment": "Механизация",
+    "gallery": "Галерия",
+    "services": "Услуги",
+    "mainProjects": "Проекти",
+    "renovation": "Саниране",
+    "turnkey": "Строителство до ключ",
+    "assessment": "Оценки",
+    "portfolio": "Портфолио",
+    "shawl-house": "Пасивни къщи",
+    "current-projects": "Актуални проекти",
+    "mainConstruction": "Строителство",
+    "construction": "Устойчиво развитие",
+    "construction-engineering": "Строително инженерство",
+    "geb2d": "GEB2D",
+    "downloads": "Изтегляния",
+    "mainContact": "Контакти",
+    "contact": "Контакт",
+    "career": "Кариера",
+    "partners": "Партньори"
+  },
+  "footer": {
+    "copyright": "© {year} ГЕБОР ООД. Всички права запазени.",
+    "address": "Бели брези, ул. Царево село № 2, офис № 4, 1612 София, България",
+    "phone": "(+359 2) 850 92 99",
+    "email": "gebor.gb@gmail.com"
+  },
+  "contact": {
+    "name": "Име",
+    "email": "Имейл",
+    "subject": "Тема",
+    "message": "Съобщение",
+    "send": "Изпрати",
+    "success": "Съобщението е изпратено успешно!",
+    "error": "Грешка при изпращане. Моля, опитайте отново."
+  },
+  "common": {
+    "readMore": "Прочетете повече",
+    "backToHome": "Към началната страница",
+    "pageNotFound": "Страницата не е намерена"
+  }
+}

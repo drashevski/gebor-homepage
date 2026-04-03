@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactForm from '../ContactForm.astro';
+import GoogleMap from '../GoogleMap.astro';
+import { t } from '../../utils/i18n';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const content: Record<string, { title: string; description: string }> = {
+  bg: { title: 'Контакт — ГЕБОР ООД', description: 'Свържете се с ГЕБОР ООД.' },
+  de: { title: 'Kontakt — GEBOR OOD', description: 'Kontaktieren Sie GEBOR OOD.' },
+  en: { title: 'Contact — GEBOR OOD', description: 'Get in touch with GEBOR OOD.' },
+};
+
+const germanyContact: Record<string, { heading: string; role: string }> = {
+  bg: { heading: 'Контакт за Германия', role: 'Представител за Германия' },
+  de: { heading: 'Ansprechpartner für Deutschland', role: 'IT & Digitale Infrastruktur' },
+  en: { heading: 'Contact for Germany', role: 'Representative for Germany' },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="contact">
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-4xl font-heading font-bold text-primary-500 mb-12">{t(locale, 'nav.contact')}</h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Contact form -->
+        <div>
+          <ContactForm locale={locale} />
+        </div>
+
+        <!-- Contact info + map -->
+        <div class="space-y-8">
+          <div class="bg-gray-50 rounded-xl p-8">
+            <h3 class="text-xl font-heading font-bold text-primary-500 mb-4">GEBOR OOD</h3>
+            <address class="not-italic space-y-3 text-gray-600">
+              <p class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-accent-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                {t(locale, 'footer.address')}
+              </p>
+              <p class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <a href="tel:+35928509299" class="hover:text-accent-500 transition-colors">
+                  {t(locale, 'footer.phone')}
+                </a>
+              </p>
+              <p class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-accent-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <a href="mailto:gebor.gb@gmail.com" class="hover:text-accent-500 transition-colors">
+                  {t(locale, 'footer.email')}
+                </a>
+              </p>
+            </address>
+          </div>
+
+          <!-- Germany contact -->
+          <div class="bg-accent-50 border border-accent-200 rounded-xl p-6 flex items-center gap-5">
+            <img src="/images/team/4_Diyan_Rashevski.png" alt="Diyan Rashevski"
+                 class="w-16 h-16 rounded-full object-cover shrink-0" loading="lazy" />
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-accent-600 mb-1">{germanyContact[locale].heading}</p>
+              <p class="font-heading font-bold text-primary-500 text-lg leading-tight">
+                {locale === 'bg' ? 'Диян Рашевски' : 'Diyan Rashevski'}
+              </p>
+              <p class="text-sm text-gray-500 mb-2">{germanyContact[locale].role}</p>
+              <a href="mailto:diyan.rashevski@gebor.net" class="text-sm text-accent-600 hover:text-accent-700 font-medium transition-colors">
+                diyan.rashevski@gebor.net
+              </a>
+            </div>
+          </div>
+
+          <GoogleMap />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

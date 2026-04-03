@@ -1,0 +1,150 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { t, getLocalizedUrl } from '../utils/i18n';
+import { mainNav, type Locale, type PageId } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  pageId: PageId;
+}
+
+const { locale, pageId } = Astro.props;
+
+/** True if pageId is the top-level item or one of its children */
+function isActive(id: PageId, children: PageId[] = []): boolean {
+  return pageId === id || children.includes(pageId);
+}
+---
+
+<header class="bg-white text-primary-500 shadow-sm sticky top-0 z-50 border-b border-gray-200">
+  <!-- Main navigation -->
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex items-center justify-between h-20">
+
+      <!-- Logo -->
+      <a href={getLocalizedUrl(locale, 'home')} class="flex items-center shrink-0">
+        <img src="/images/logo_gebor.png" alt="GEBOR OOD" class="h-14 w-auto" />
+      </a>
+
+      <!-- Desktop nav + language -->
+      <div class="hidden lg:flex items-center gap-1">
+        <nav class="flex items-center gap-1" aria-label="Main navigation">
+          {mainNav.map(({ id, labelKey, children = [] }) => (
+            <div class="relative group">
+              <!-- Top-level item -->
+              <a
+                href={getLocalizedUrl(locale, id)}
+                class:list={[
+                  'flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                  isActive(id, children)
+                    ? 'text-accent-600 font-semibold'
+                    : 'text-gray-600 hover:text-accent-600',
+                ]}
+                aria-current={pageId === id ? 'page' : undefined}
+              >
+                {t(locale, labelKey ?? `nav.${id}`)}
+                {children.length > 0 && (
+                  <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                )}
+              </a>
+
+              <!-- Dropdown -->
+              {children.length > 0 && (
+                <div class="absolute top-full left-0 mt-1 w-52 bg-white border border-gray-200 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                  {children.map((childId) => (
+                    <a
+                      href={getLocalizedUrl(locale, childId)}
+                      class:list={[
+                        'block px-4 py-2 text-sm transition-colors first:rounded-t-md last:rounded-b-md',
+                        pageId === childId
+                          ? 'bg-accent-50 text-accent-700 font-medium'
+                          : 'text-gray-700 hover:bg-gray-50 hover:text-accent-600',
+                      ]}
+                      aria-current={pageId === childId ? 'page' : undefined}
+                    >
+                      {t(locale, `nav.${childId}`)}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </nav>
+
+        <!-- Divider -->
+        <span class="mx-2 h-5 w-px bg-gray-300"></span>
+
+        <!-- Language switcher -->
+        <LanguageSwitcher locale={locale} pageId={pageId} />
+      </div>
+
+      <!-- Mobile: language + menu button -->
+      <div class="lg:hidden flex items-center gap-2">
+        <LanguageSwitcher locale={locale} pageId={pageId} />
+        <button
+          id="mobile-menu-btn"
+          class="p-2 rounded-md text-gray-600 hover:text-accent-600 hover:bg-gray-100"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200" aria-label="Mobile navigation">
+    <div class="px-4 py-3 space-y-1">
+      {mainNav.map(({ id, labelKey, children = [] }) => (
+        <div>
+          <!-- Section header (links to top-level page) -->
+          <a
+            href={getLocalizedUrl(locale, id)}
+            class:list={[
+              'block px-3 py-2 rounded-md text-sm font-semibold transition-colors',
+              isActive(id, children)
+                ? 'text-accent-600'
+                : 'text-primary-500 hover:bg-gray-100',
+            ]}
+          >
+            {t(locale, labelKey ?? `nav.${id}`)}
+          </a>
+          <!-- Children -->
+          {children.length > 0 && (
+            <div class="ml-4 space-y-1 mb-2">
+              {children.map((childId) => (
+                <a
+                  href={getLocalizedUrl(locale, childId)}
+                  class:list={[
+                    'block px-3 py-1.5 rounded-md text-sm transition-colors',
+                    pageId === childId
+                      ? 'bg-accent-50 text-accent-700'
+                      : 'text-gray-600 hover:bg-gray-100 hover:text-primary-500',
+                  ]}
+                >
+                  {t(locale, `nav.${childId}`)}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+    menu?.classList.toggle('hidden');
+  });
+</script>

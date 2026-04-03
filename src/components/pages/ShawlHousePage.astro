@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; body: string[] }> = {
+  bg: {
+    title: 'Пасивна SHAWL-HOUSE — ГЕБОР ООД',
+    description: 'Проект SHAWL-HOUSE — иновативна пасивна сграда с много ниско енергийно потребление. Разработено от ГЕБОР ООД.',
+    heading: 'Пасивна къща SHAWL-HOUSE',
+    body: [
+      'SHAWL-HOUSE е иновативна концепция за пасивна сграда, разработена от ГЕБОР ООД. Проектът съчетава висока енергийна ефективност с модерна архитектура и устойчиво строителство.',
+      'Сградата е проектирана да отговаря на стандартите за пасивна къща — с минимално енергийно потребление за отопление и охлаждане. Постига се чрез термична изолация, тройно остъкляване, топлообменна вентилация и ориентация, оптимизирана за слънчева светлина.',
+      'Конструкцията използва специална обвивна система (SHAWL), която осигурява непрекъсната термична защита без топлинни мостове. Системата е патентована и тествана в реални условия.',
+      'Проектът SHAWL-HOUSE е пример за отговорно строителство, съобразено с климатичните предизвикателства и нуждите на бъдещите поколения.',
+    ],
+  },
+  de: {
+    title: 'Passivhaus SHAWL-HOUSE — GEBOR OOD',
+    description: 'Projekt SHAWL-HOUSE — innovatives Passivhaus mit sehr niedrigem Energieverbrauch. Entwickelt von GEBOR OOD.',
+    heading: 'Passivhaus SHAWL-HOUSE',
+    body: [
+      'SHAWL-HOUSE ist ein innovatives Passivhauskonzept, das von GEBOR OOD entwickelt wurde. Das Projekt verbindet hohe Energieeffizienz mit moderner Architektur und nachhaltigem Bauen.',
+      'Das Gebäude ist nach Passivhausstandards konzipiert — mit minimalem Energieverbrauch für Heizung und Kühlung. Dies wird durch Wärmedämmung, Dreifachverglasung, Wärmetauscher-Lüftung und eine sonnenoptimierte Ausrichtung erreicht.',
+      'Die Konstruktion verwendet ein spezielles Hüllensystem (SHAWL), das einen durchgehenden thermischen Schutz ohne Wärmebrücken gewährleistet. Das System ist patentiert und unter realen Bedingungen getestet.',
+      'Das Projekt SHAWL-HOUSE ist ein Beispiel für verantwortungsvolles Bauen, das den klimatischen Herausforderungen und den Bedürfnissen zukünftiger Generationen gerecht wird.',
+    ],
+  },
+  en: {
+    title: 'SHAWL-HOUSE Passive Building — GEBOR OOD',
+    description: 'SHAWL-HOUSE project — innovative passive building with very low energy consumption. Developed by GEBOR OOD.',
+    heading: 'SHAWL-HOUSE Passive Building',
+    body: [
+      'SHAWL-HOUSE is an innovative passive building concept developed by GEBOR OOD. The project combines high energy efficiency with modern architecture and sustainable construction.',
+      'The building is designed to meet passive house standards — with minimal energy consumption for heating and cooling. This is achieved through thermal insulation, triple glazing, heat-recovery ventilation, and an orientation optimised for solar gain.',
+      'The construction uses a special envelope system (SHAWL) that provides continuous thermal protection without thermal bridges. The system is patented and tested under real-world conditions.',
+      'The SHAWL-HOUSE project is an example of responsible construction that addresses climate challenges and the needs of future generations.',
+    ],
+  },
+};
+
+const c = content[locale];
+
+const galleryImages = [
+  '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PERSPECTIVE1.jpg',
+  '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PERSPECTIVE2.jpg',
+  '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_SOUTH-ELEVATION.jpg',
+  '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_SECTION.jpg',
+];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="shawl-house">
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+          <div class="space-y-4 text-gray-700 leading-relaxed">
+            {c.body.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          {galleryImages.map((src, i) => (
+            <img src={src} alt={`SHAWL-HOUSE ${i + 1}`} class="rounded-lg shadow-sm w-full object-cover aspect-video" loading="lazy" />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

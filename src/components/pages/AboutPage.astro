@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../utils/i18n';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const content: Record<string, { title: string; description: string; heading: string; body: string[]; clients: string }> = {
+  bg: {
+    title: 'За дружеството — ГЕБОР ООД',
+    description: 'ГЕБОР ООД — строителна компания, основана през 1992 г. в София, България. Член на Българска строителна камара от 1994 г.',
+    heading: 'За дружеството и основен предмет на дейност',
+    body: [
+      '"ГЕБОР" ООД е регистрирано през октомври 1992 г. Основна дейност на фирмата е строителство и строително-ремонтни работи на жилищни, обществени и производствени сгради.',
+      'Дружеството е редовен член на Българска строителна камара от 1994 г., вписано за I група строежи от високото строителство, прилежащата му инфраструктура, електронни съобщителни мрежи и съоръжения, в т.ч. строежи от 3та до 5та категория.',
+      '"Гебор" ООД е съфинансирало и изградило жилищни, обществени и производствени сгради с РЗП над 35 000 кв.м.',
+      'Ръководено от световните тенденции в областта на строителството, дружеството развива своя капацитет в сферата на природосъобразност и енергийна ефективност.',
+    ],
+    clients: 'АЛИАНЦ България АД, УМБАЛ "Александровска", ТД "Големи данъкоплатци и осигурители", Градска стоматологична поликлиника, Технически Университет, СОФАРМА, Посолство и резиденция на Република Полша, "МАТПУ" ООД, "ДАКС 96" ООД и др.',
+  },
+  de: {
+    title: 'Über uns — GEBOR OOD',
+    description: 'GEBOR OOD — Bauunternehmen gegründet 1992 in Sofia, Bulgarien. Mitglied der Bulgarischen Baukammer seit 1994.',
+    heading: 'Über das Unternehmen und seine Haupttätigkeit',
+    body: [
+      'GEBOR OOD wurde im Oktober 1992 gegründet. Die Haupttätigkeit des Unternehmens ist Bau und Bausanierung von Wohn-, öffentlichen und Industriegebäuden.',
+      'Das Unternehmen ist seit 1994 ordentliches Mitglied der Bulgarischen Baukammer und im Zentralen Berufsregister der Bauunternehmen für Gruppe-I-Bauwerke eingetragen – einschließlich Hochbau, zugehöriger Infrastruktur, elektronischer Kommunikationsnetze und Anlagen sowie Bauwerke der Kategorien 3 bis 5.',
+      'GEBOR OOD hat Wohn-, öffentliche und Industriegebäude mit einer Bruttogeschossfläche von über 35.000 m² mitfinanziert und errichtet.',
+      'Geleitet von weltweiten Trends im Bauwesen entwickelt das Unternehmen seine Kapazitäten im Bereich Umweltverträglichkeit und Energieeffizienz.',
+    ],
+    clients: 'Allianz Bulgaria AG, Universitätsklinikum "Aleksandrovska", TD "Große Steuerzahler und Versicherte", Städtische Zahnklinik, Technische Universität Sofia, SOPHARMA, Botschaft und Residenz der Republik Polen, "MATPU" OOD, "DAKS 96" OOD u.a.',
+  },
+  en: {
+    title: 'About Us — GEBOR OOD',
+    description: 'GEBOR OOD — construction company founded in October 1992 in Sofia, Bulgaria. Member of the Bulgarian Construction Chamber since 1994.',
+    heading: 'About the company and main field of action',
+    body: [
+      'GEBOR OOD was registered in October 1992. The company\'s main field of activity is the construction, renovation, and refurbishment of residential, public, and industrial buildings.',
+      'The company has been a regular member of the Bulgarian Construction Chamber since 1994. It is entered in the Central Professional Register of Builders for Group I construction works, including high-rise building construction, related infrastructure, electronic communications networks and facilities, as well as projects from Categories III to V.',
+      'GEBOR OOD has co-financed and completed residential, public, and industrial buildings with a total gross floor area of over 35,000 sq. m.',
+      'In line with current trends in the construction industry, the company continues to develop its capacity in the areas of environmental sustainability and energy efficiency.',
+    ],
+    clients: 'Allianz Bulgaria AG, UMBAL Alexandrovska University Hospital, TD "Big Taxpayers and Insurers", Municipal Dental Polyclinic, Technical University Sofia, SOPHARMA, Embassy and Residence of the Republic of Poland, MATPU OOD, DAKS 96 OOD and others.',
+  },
+};
+
+const clientsLabel: Record<string, string> = {
+  bg: 'Наши клиенти и инвеститори',
+  de: 'Unsere Kunden und Investoren',
+  en: 'Our clients and investors',
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="about">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <!-- Header with image -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+          <div class="space-y-4 text-gray-700 leading-relaxed">
+            {c.body.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div>
+          <img src="/images/sections/about.jpg" alt="GEBOR OOD team" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+        <div class="bg-primary-500 text-white rounded-xl p-6 text-center">
+          <p class="text-4xl font-bold font-heading text-accent-400">1992</p>
+          <p class="text-sm mt-1 text-gray-200">{locale === 'bg' ? 'Основана' : locale === 'de' ? 'Gegründet' : 'Founded'}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 text-center">
+          <p class="text-4xl font-bold font-heading text-primary-500">30+</p>
+          <p class="text-sm mt-1 text-gray-500">{locale === 'bg' ? 'Години опит' : locale === 'de' ? 'Jahre Erfahrung' : 'Years of experience'}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 text-center">
+          <p class="text-4xl font-bold font-heading text-primary-500">35 000</p>
+          <p class="text-sm mt-1 text-gray-500">{locale === 'bg' ? 'кв.м. РЗП' : locale === 'de' ? 'm² BGF' : 'sq.m. GFA'}</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 text-center">
+          <p class="text-4xl font-bold font-heading text-primary-500">1994</p>
+          <p class="text-sm mt-1 text-gray-500">{locale === 'bg' ? 'Член на БСК' : locale === 'de' ? 'BKK-Mitglied' : 'BCC Member'}</p>
+        </div>
+      </div>
+
+      <!-- Clients -->
+      <div class="bg-gray-50 rounded-xl p-8">
+        <h3 class="text-xl font-heading font-bold text-primary-500 mb-4">{clientsLabel[locale]}</h3>
+        <p class="text-gray-600 leading-relaxed">{c.clients}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,47 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "mainHome": "Startseite",
+    "about": "Über uns",
+    "team": "Mitarbeiter",
+    "references": "Referenzen",
+    "gallery": "Bildgalerie",
+    "services": "Beratung",
+    "mainProjects": "Projekte",
+    "renovation": "Sanierung",
+    "turnkey": "Schlüsselfertiges Bauen",
+    "assessment": "Gutachten",
+    "portfolio": "Portfolio",
+    "shawl-house": "Passives Haus",
+    "current-projects": "Aktuelle Projekte",
+    "mainConstruction": "Bauwesen",
+    "construction": "Nachhaltige Entwicklung",
+    "construction-engineering": "Ingenieurbau",
+    "geb2d": "GEB2D",
+    "downloads": "Downloads",
+    "mainContact": "Kontakt",
+    "contact": "Kontakt",
+    "career": "Karriere",
+    "partners": "Partner"
+  },
+  "footer": {
+    "copyright": "© {year} GEBOR OOD. Alle Rechte vorbehalten.",
+    "address": "Beli brezi, ul. Tsarevo selo № 2, Büro № 4, 1612 Sofia, Bulgarien",
+    "phone": "(+359 2) 850 92 99",
+    "email": "gebor.gb@gmail.com"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "E-Mail",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "send": "Senden",
+    "success": "Nachricht erfolgreich gesendet!",
+    "error": "Fehler beim Senden. Bitte versuchen Sie es erneut."
+  },
+  "common": {
+    "readMore": "Mehr erfahren",
+    "backToHome": "Zurück zur Startseite",
+    "pageNotFound": "Seite nicht gefunden"
+  }
+}

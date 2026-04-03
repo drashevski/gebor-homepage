@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../utils/i18n';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const content: Record<string, { title: string; description: string; intro: string }> = {
+  bg: {
+    title: 'Референции — ГЕБОР ООД',
+    description: 'Завършени проекти и референции на ГЕБОР ООД в София и България.',
+    intro: 'Представяме ви някои от нашите реализирани проекти.',
+  },
+  de: {
+    title: 'Referenzen — GEBOR OOD',
+    description: 'Abgeschlossene Projekte und Referenzen von GEBOR OOD in Sofia und Bulgarien.',
+    intro: 'Wir präsentieren Ihnen einige unserer realisierten Projekte.',
+  },
+  en: {
+    title: 'References — GEBOR OOD',
+    description: 'Completed projects and references of GEBOR OOD in Sofia and Bulgaria.',
+    intro: 'Here are some of our completed projects.',
+  },
+};
+
+type Project = { name: string; location: string; desc: string; role: string };
+
+const projects: Record<string, Project[]> = {
+  bg: [
+    { name: 'Жилищна сграда, кв. Младост 2', location: 'София, кв. Младост 2', desc: 'Жилищна сграда с подземни гаражи, магазини, офис и кафе.', role: 'Главен изпълнител' },
+    { name: 'Жилищна сграда, ул. Яна Язова', location: 'София, кв. Витоша, ул. Яна Язова 12', desc: 'Жилищна сграда с подземни гаражи Яна Изток / Яна Запад.', role: 'Главен изпълнител' },
+    { name: 'Жилищна сграда, кв. Бели брези', location: 'София, Бели брези, ул. Царево село № 2', desc: 'Жилищна сграда с офиси и магазин.', role: 'Инвеститор и изпълнител' },
+    { name: 'Жилищна сграда, кв. Горна Баня', location: 'София, кв. Горна Баня', desc: 'Жилищна сграда с подземен гараж.', role: 'Инвеститор и изпълнител' },
+    { name: 'Реконструкция на църква "Св. Георги победоносец"', location: 'Брезник', desc: 'Реконструкция на главната църква на град Брезник.', role: 'Подизпълнител' },
+    { name: 'Реконструкция на библиотека, СУ "Св. Климент Охридски"', location: 'София', desc: 'Реконструкция на централна и филологическа библиотека на СУ.', role: 'Подизпълнител' },
+    { name: 'Хотелски комплекс "Казабланка"', location: 'Обзор', desc: 'Хотелски комплекс на черноморието.', role: 'Инвеститорски контрол' },
+  ],
+  de: [
+    { name: 'Wohngebäude, Viertel Mladost 2', location: 'Sofia, Viertel Mladost 2', desc: 'Wohngebäude mit Tiefgaragen, Geschäft, Büro und Café.', role: 'Generalunternehmer' },
+    { name: 'Wohngebäude, ul. Yana Yazova', location: 'Sofia, Viertel Vitosha, ul. Yana Yazova 12', desc: 'Wohngebäude mit Tiefgaragen Yana Ost / Yana West.', role: 'Generalunternehmer' },
+    { name: 'Wohngebäude, Viertel Beli brezi', location: 'Sofia, Beli brezi, ul. Tsarevo selo № 2', desc: 'Wohngebäude mit Büros und Geschäften.', role: 'Investor und Auftragnehmer' },
+    { name: 'Wohngebäude, Viertel Gorna Banya', location: 'Sofia, Viertel Gorna Banya', desc: 'Wohngebäude mit Tiefgarage.', role: 'Investor und Auftragnehmer' },
+    { name: 'Instandsetzung Kirche "St. Georg"', location: 'Bresnik', desc: 'Instandsetzung der Hauptkirche der Stadt Bresnik.', role: 'Subunternehmer' },
+    { name: 'Sanierung Bibliothek, SU Kliment Ohridski', location: 'Sofia', desc: 'Sanierung der zentralen und philologischen Bibliothek der Universität Sofia.', role: 'Subunternehmer' },
+    { name: 'Hotelkomplex "Casablanca"', location: 'Obzor', desc: 'Hotelkomplex am Schwarzen Meer.', role: 'Bauherrenvertretung' },
+  ],
+  en: [
+    { name: 'Residential Building, Mladost 2 District', location: 'Sofia, Mladost 2 district', desc: 'Residential building with underground garages, shops, office and café.', role: 'General contractor' },
+    { name: 'Residential Building, Yana Yazova St.', location: 'Sofia, Vitosha district, ul. Yana Yazova 12', desc: 'Residential building with underground garages East/West.', role: 'General contractor' },
+    { name: 'Residential Building, Beli Brezi', location: 'Sofia, Belite Brezi, ul. Tsarevo Selo № 2', desc: 'Residential building with offices and shop.', role: 'Investor and contractor' },
+    { name: 'Residential Building, Gorna Banya', location: 'Sofia, Gorna Banya district', desc: 'Residential building with underground garage.', role: 'Investor and contractor' },
+    { name: 'Reconstruction of "St. George" Church', location: 'Breznik', desc: 'Reconstruction of the main church of Breznik town.', role: 'Subcontractor' },
+    { name: 'Library Reconstruction, SU Kliment Ohridski', location: 'Sofia', desc: 'Reconstruction of the central and philology library of Sofia University.', role: 'Subcontractor' },
+    { name: '"Casablanca" Hotel Complex', location: 'Obzor', desc: 'Hotel complex on the Black Sea coast.', role: 'Investor supervision' },
+  ],
+};
+
+const roleLabel: Record<string, string> = { bg: 'Роля', de: 'Rolle', en: 'Role' };
+
+/** One thumbnail per project, same order as the projects arrays above */
+const thumbs: string[] = [
+  '/images/gallery/Mladost/DSC_2174.jpg',
+  '/images/gallery/Yana_Yazova/ba69e9d4aa19c5bf11d218d7fbac2c12.jpg',
+  '/images/gallery/Krasno_Selo/DSC_2143.jpg',
+  '/images/gallery/Gorna_Banya/DSC_0844.jpg',
+  '/images/gallery/Breznik/1362163597.jpg',
+  '/images/gallery/SU_Kliment_Ohridski/20120912_0066.jpg',
+  '/images/gallery/Obzor/VIZ4.jpg',
+];
+
+const referencePdfs = [
+  { file: '/documents/reference-nap.pdf', name: 'НАП / NAP' },
+  { file: '/documents/reference-ckb-sila.pdf', name: 'ЦКБ Сила / CKB Sila' },
+  { file: '/documents/reference-success21.pdf', name: 'Success 21' },
+  { file: '/documents/reference-yana12.pdf', name: 'Яна 12 / Yana 12' },
+];
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="references">
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-4">{t(locale, 'nav.references')}</h1>
+      <p class="text-lg text-gray-600 mb-12">{c.intro}</p>
+
+      <!-- Project list -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        {projects[locale].map((project, i) => (
+          <div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
+            <img src={thumbs[i]} alt={project.name} class="w-full h-48 object-cover cursor-zoom-in" loading="lazy" data-lightbox={thumbs[i]} data-caption={project.name} />
+            <div class="p-6">
+              <h3 class="text-lg font-heading font-bold text-primary-500 mb-1">{project.name}</h3>
+              <p class="text-sm text-gray-500 mb-3">📍 {project.location}</p>
+              <p class="text-gray-600 mb-3 text-sm">{project.desc}</p>
+              <span class="inline-block px-3 py-1 bg-accent-50 text-accent-700 text-xs font-medium rounded-full border border-accent-200">
+                {roleLabel[locale]}: {project.role}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Reference letters -->
+      <div class="bg-gray-50 rounded-xl p-8 mb-8">
+        <h2 class="text-xl font-heading font-bold text-primary-500 mb-4">
+          {locale === 'bg' ? 'Референтни писма' : locale === 'de' ? 'Referenzschreiben' : 'Reference Letters'}
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {referencePdfs.map((ref) => (
+            <a href={ref.file} target="_blank"
+               class="flex flex-col items-center gap-2 p-4 bg-white rounded-lg border border-gray-200 hover:border-accent-400 hover:shadow-md transition-all text-center">
+              <svg class="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 1.5L18.5 9H13V3.5z"/>
+              </svg>
+              <span class="text-sm font-medium text-gray-700">{ref.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="absolute top-4 right-4 text-white hover:text-accent-400 transition-colors" aria-label="Close">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain" />
+    <p id="lightbox-caption" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/50 px-4 py-2 rounded-full"></p>
+  </div>
+</BaseLayout>
+
+<script>
+  const lightbox = document.getElementById('lightbox')!;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lightboxCaption = document.getElementById('lightbox-caption')!;
+  const closeBtn = document.getElementById('lightbox-close')!;
+
+  document.querySelectorAll<HTMLImageElement>('[data-lightbox]').forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.dataset.lightbox!;
+      lightboxImg.alt = img.dataset.caption ?? '';
+      lightboxCaption.textContent = img.dataset.caption ?? '';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    });
+  });
+
+  function close() {
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    lightboxImg.src = '';
+  }
+
+  closeBtn.addEventListener('click', close);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+</script>

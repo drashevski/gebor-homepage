@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:gebor.net)",
+      "Bash(node -e \":*)",
+      "Bash(npm run:*)",
+      "Bash(cat \"C:/Users/diyan/source/repos/gebor.net/.github/workflows/\"*.yml)",
+      "Bash(find C:/Users/diyan/source/repos/gebor.net/archive/old-joomla/images -iname *banner* -o -iname *partner* -o -iname *logo* -o -iname *sponsor* -o -iname *stobis* -o -iname *kstroi* -o -iname *ksb*)",
+      "Bash(find C:/Users/diyan/source/repos/gebor.net/public/images -iname *banner* -o -iname *partner* -o -iname *logo* -o -iname *sponsor* -o -iname *stobis* -o -iname *kstroi* -o -iname *ksb*)",
+      "Bash(git -C /c/Users/diyan/source/repos/gebor-homepage ls-files archive/)"
+    ]
+  }
+}

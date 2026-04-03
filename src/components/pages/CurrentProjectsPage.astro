@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, {
+  title: string;
+  description: string;
+  heading: string;
+  projectTitle: string;
+  body: string[];
+  details: { label: string; value: string }[];
+}> = {
+  bg: {
+    title: 'Актуални проекти — ГЕБОР ООД',
+    description: 'ГЕБОР ООД стартира строителни работи в Инголщат, Бавария, Германия съвместно с Hechinger Bau GmbH.',
+    heading: 'Актуални проекти',
+    projectTitle: 'Инголщат, Бавария, Германия',
+    body: [
+      'ГЕБОР ООД успешно установи бизнес-отношения с германската строителна фирма Hechinger Bau GmbH. Строителните работи стартираха през август 2013 г. на обект в Инголщат, Бавария.',
+      'Инвеститорът CONTERRA Bauträger GmbH със седалище в Мюнхен изгражда няколко жилищни сгради с подземни гаражи, магазини и офиси в центъра на Инголщат. Застроената площ е около 4 700 кв.м., а общата разгъната площ е около 35 000 кв.м.',
+      'Допълнителна информация за проекта е достъпна на уебсайта на обекта (на немски език).',
+    ],
+    details: [
+      { label: 'Местоположение', value: 'Инголщат, Бавария, Германия' },
+      { label: 'Застроена площ', value: '≈ 4 700 м²' },
+      { label: 'Разгъната площ', value: '≈ 35 000 м²' },
+      { label: 'Инвеститор', value: 'CONTERRA Bauträger GmbH, Мюнхен' },
+      { label: 'Строителен партньор', value: 'Hechinger Bau GmbH' },
+      { label: 'Начало', value: 'Август 2013' },
+    ],
+  },
+  de: {
+    title: 'Aktuelle Projekte — GEBOR OOD',
+    description: 'GEBOR OOD hat eine Geschäftsbeziehung mit der deutschen Baufirma Hechinger Bau GmbH aufgebaut. Bauprojekt in Ingolstadt, Bayern.',
+    heading: 'Aktuelle Projekte',
+    projectTitle: 'Ingolstadt, Bayern, Deutschland',
+    body: [
+      'GEBOR OOD hat erfolgreich eine Geschäftsbeziehung mit der deutschen Baufirma Hechinger Bau GmbH aufgebaut. Die Bauarbeiten begannen im August 2013 an einem Objekt in Ingolstadt, Bayern.',
+      'Der Bauträger CONTERRA Bauträger GmbH mit Sitz in München errichtet mehrere Wohngebäude mit Tiefgaragen, Geschäften und Büros im Stadtzentrum von Ingolstadt. Die bebaute Fläche beträgt ca. 4.700 m², die Gesamtgeschossfläche ca. 35.000 m².',
+      'Weitere Informationen zum Projekt sind auf der projekteigenen Website verfügbar.',
+    ],
+    details: [
+      { label: 'Standort', value: 'Ingolstadt, Bayern, Deutschland' },
+      { label: 'Bebaute Fläche', value: '≈ 4.700 m²' },
+      { label: 'Gesamtgeschossfläche', value: '≈ 35.000 m²' },
+      { label: 'Bauträger', value: 'CONTERRA Bauträger GmbH, München' },
+      { label: 'Baupartner', value: 'Hechinger Bau GmbH' },
+      { label: 'Baubeginn', value: 'August 2013' },
+    ],
+  },
+  en: {
+    title: 'Current Projects — GEBOR OOD',
+    description: 'GEBOR OOD established a partnership with German construction firm Hechinger Bau GmbH. Construction project in Ingolstadt, Bavaria.',
+    heading: 'Current Projects',
+    projectTitle: 'Ingolstadt, Bavaria, Germany',
+    body: [
+      'GEBOR OOD successfully established a business partnership with German construction company Hechinger Bau GmbH. Construction commenced in August 2013 at a site in Ingolstadt, Bavaria.',
+      'The developer CONTERRA Bauträger GmbH, headquartered in Munich, is building several residential buildings with underground car parks, shops and offices in the centre of Ingolstadt. The built-up area is approximately 4,700 m², with a total gross floor area of approximately 35,000 m².',
+      'Further information about the project is available on the project website (in German).',
+    ],
+    details: [
+      { label: 'Location', value: 'Ingolstadt, Bavaria, Germany' },
+      { label: 'Built-up area', value: '≈ 4,700 m²' },
+      { label: 'Total floor area', value: '≈ 35,000 m²' },
+      { label: 'Developer', value: 'CONTERRA Bauträger GmbH, Munich' },
+      { label: 'Construction partner', value: 'Hechinger Bau GmbH' },
+      { label: 'Start', value: 'August 2013' },
+    ],
+  },
+};
+
+const ingolstadtImages = [
+  '/images/gallery/Ingolstadt/DSC_0318.jpg',
+  '/images/gallery/Ingolstadt/DSC_0328.jpg',
+  '/images/gallery/Ingolstadt/DSC_0372.jpg',
+  '/images/gallery/Ingolstadt/DSC_0386.jpg',
+  '/images/gallery/Ingolstadt/DSC_0402.jpg',
+  '/images/gallery/Ingolstadt/DSC_0410.jpg',
+  '/images/gallery/Ingolstadt/DSC_0415.jpg',
+  '/images/gallery/Ingolstadt/DSC_0418.jpg',
+  '/images/gallery/Ingolstadt/DSC_0423.jpg',
+  '/images/gallery/Ingolstadt/DSC_0424.jpg',
+];
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="current-projects">
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-8">{c.heading}</h1>
+
+      <!-- Project card -->
+      <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm mb-10">
+        <div class="p-6 md:p-8">
+          <h2 class="text-xl font-heading font-bold text-primary-500 mb-4">{c.projectTitle}</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="space-y-4 text-gray-700 leading-relaxed">
+              {c.body.map((p) => <p>{p}</p>)}
+            </div>
+            <dl class="space-y-2 text-sm">
+              {c.details.map(({ label, value }) => (
+                <div class="flex gap-2">
+                  <dt class="font-medium text-gray-500 shrink-0">{label}:</dt>
+                  <dd class="text-gray-800">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <!-- Photo gallery -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1 p-1">
+          {ingolstadtImages.map((src, i) => (
+            <img
+              src={src}
+              alt={`Ingolstadt ${i + 1}`}
+              class="w-full aspect-video object-cover cursor-zoom-in hover:opacity-90 transition-opacity"
+              loading="lazy"
+              data-lightbox={src}
+              data-caption={c.projectTitle}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="absolute top-4 right-4 text-white hover:text-accent-400 transition-colors" aria-label="Close">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain" />
+  </div>
+</BaseLayout>
+
+<script>
+  const lightbox = document.getElementById('lightbox')!;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const closeBtn = document.getElementById('lightbox-close')!;
+
+  document.querySelectorAll<HTMLImageElement>('[data-lightbox]').forEach((img) => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.dataset.lightbox!;
+      lightboxImg.alt = img.dataset.caption ?? '';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    });
+  });
+
+  function close() {
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    lightboxImg.src = '';
+  }
+
+  closeBtn.addEventListener('click', close);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+</script>

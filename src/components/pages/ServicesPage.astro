@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../utils/i18n';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const content: Record<string, { title: string; description: string; heading: string; intro: string; body: string[] }> = {
+  bg: {
+    title: 'Консултантски услуги — ГЕБОР ООД',
+    description: 'Оценка на енергийна ефективност, динамични симулации и интегрирани ВЕИ от ГЕБОР ООД.',
+    heading: 'Консултантски услуги',
+    intro: 'Eнергийна ефективност, симулации и интегрирани ВЕИ',
+    body: [
+      'Оценка на енергийната ефективност на базата на архитектурен и инженерен проект с отчитане на ориентацията, използваните материали и инсталации (климатична инсталация и осветление).',
+      'Оценка на местния потенциал за производство на електрическа и топлинна енергия от възобновяеми енергийни източници.',
+      'С помощта на специализиран софтуер (Energy+) се извършват динамични годишни енергийни симулации, отчитащи отоплителното и охладителното натоварване и потреблението на сградата. Симулацията включва над 25 параметъра — инфилтрация, график на обитаване, активна слънцезащита, термична маса и др.',
+      'Оценка на комфорта (температура и влажност), препоръки за икономия на енергия, икономически анализ с изчисляване на срока за възвращаемост на инвестицията, отчитащ инфлация и дисконтова ставка.',
+      'За допълнителна информация можете да се свържете с нас по имейл или директно с ръководителите на фирмата.',
+    ],
+  },
+  de: {
+    title: 'Beratung — GEBOR OOD',
+    description: 'Energieeffizienz-Bewertung, dynamische Simulationen und integrierte erneuerbare Energien von GEBOR OOD.',
+    heading: 'Beratung',
+    intro: 'Energieeffizienz, Simulationen und integrierte erneuerbare Energien',
+    body: [
+      'Möchten Sie ein neues Investitionsprojekt verwirklichen oder ein bestehendes Gebäude optimieren? Die Ideenphase ist von grundlegender Bedeutung für das Gesamtergebnis eines jeden Projekts.',
+      'Unsere Experten unterstützen Sie bei der Bewertung von Optionen, der Entwicklung und Konkretisierung Ihrer Ideen sowie bei der Entscheidungsfindung — auf Basis umfangreicher Berufserfahrung, unter Einbeziehung aktueller Planungsmethoden und Lebenszyklus-Analysen (LCA).',
+      'Energieeffizienz-Bewertung auf Basis von Architektur- und Ingenieurplänen mit Analyse von Orientierung, Materialien und Anlagen (Klimaanlage und Beleuchtung). Bewertung des lokalen Potenzials für die Erzeugung von Strom und Wärme aus erneuerbaren Energiequellen.',
+      'Mit Hilfe von Spezialsoftware (Energy+) werden dynamische Jahresenergiesimulationen mit über 25 Parametern durchgeführt — Infiltration, Belegungszeiten, aktiver Sonnenschutz, Wärmespeichermasse u.v.m.',
+      'Für weitere Informationen wenden Sie sich bitte per E-Mail oder direkt an die Unternehmensleitung.',
+    ],
+  },
+  en: {
+    title: 'Consulting Services — GEBOR OOD',
+    description: 'Energy efficiency assessment, dynamic simulations and integrated renewables consulting by GEBOR OOD.',
+    heading: 'Consulting Services',
+    intro: 'Energy Efficiency, Simulations and Integrated Renewable Energy',
+    body: [
+      'Do you wish to realise a new investment project or optimise an existing building? The idea phase is of fundamental importance for the overall result of every project.',
+      'Our experts help you evaluate options, develop your ideas and make informed decisions — drawing on extensive professional experience and incorporating current planning trends, life cycle assessments (LCA), and economic factors.',
+      'Energy efficiency assessment based on architectural and engineering designs, taking into account orientation, materials, and installations (climate control and lighting). Assessment of local renewable energy potential for generating electricity and thermal energy.',
+      'Using specialised software (Energy+), we perform dynamic annual energy simulations with over 25 parameters — infiltration, occupancy schedules, active solar protection, thermal mass, and more.',
+      'For further information please contact us by email or reach out directly to the company management.',
+    ],
+  },
+};
+
+const services: Record<string, { icon: string; title: string; desc: string }[]> = {
+  bg: [
+    { icon: '🏗️', title: 'Ново строителство', desc: 'Изграждане на жилищни, обществени и промишлени сгради.' },
+    { icon: '🔧', title: 'Ремонт и реконструкция', desc: 'Цялостен ремонт и модернизация на съществуващи сгради.' },
+    { icon: '🌱', title: 'Енергийна ефективност', desc: 'Нискоенергийно и пасивно строителство, обследвания.' },
+    { icon: '📊', title: 'Енергийни симулации', desc: 'Динамични годишни симулации с над 25 параметъра.' },
+  ],
+  de: [
+    { icon: '🏗️', title: 'Neubau', desc: 'Errichtung von Wohn-, Gewerbe- und Industriegebäuden.' },
+    { icon: '🔧', title: 'Renovierung & Sanierung', desc: 'Umfassende Renovierung und Modernisierung bestehender Gebäude.' },
+    { icon: '🌱', title: 'Energieeffizienz', desc: 'Niedrigenergie- und Passivbau, Energieberatung.' },
+    { icon: '📊', title: 'Energiesimulationen', desc: 'Dynamische Jahressimulationen mit über 25 Parametern.' },
+  ],
+  en: [
+    { icon: '🏗️', title: 'New Construction', desc: 'Building residential, public and industrial buildings.' },
+    { icon: '🔧', title: 'Renovation & Reconstruction', desc: 'Complete renovation and modernisation of existing buildings.' },
+    { icon: '🌱', title: 'Energy Efficiency', desc: 'Low-energy and passive construction, energy audits.' },
+    { icon: '📊', title: 'Energy Simulations', desc: 'Dynamic annual simulations with over 25 parameters.' },
+  ],
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="services">
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-2">{c.heading}</h1>
+        <p class="text-lg text-accent-600 font-medium mb-6">{c.intro}</p>
+        <div class="space-y-4 text-gray-700 leading-relaxed">
+          {c.body.map((p) => (
+            <p class="flex gap-3">
+              <span class="text-accent-500 mt-1 shrink-0">▸</span>
+              <span>{p}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <!-- Service cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+        {services[locale].map((service) => (
+          <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow text-center">
+            <span class="text-4xl mb-4 block">{service.icon}</span>
+            <h3 class="text-lg font-heading font-bold text-primary-500 mb-2">{service.title}</h3>
+            <p class="text-gray-600 text-sm">{service.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+interface Props {
+  images: {
+    src: string;
+    alt: string;
+    category?: string;
+  }[];
+}
+
+const { images } = Astro.props;
+
+// Group by category if present
+const grouped = images.reduce<Record<string, typeof images>>((acc, img) => {
+  const cat = img.category || '';
+  if (!acc[cat]) acc[cat] = [];
+  acc[cat].push(img);
+  return acc;
+}, {});
+---
+
+<div class="space-y-8">
+  {Object.entries(grouped).map(([category, imgs]) => (
+    <div>
+      {category && (
+        <h3 class="text-xl font-heading font-bold text-primary-500 mb-4">{category}</h3>
+      )}
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {imgs.map((img) => (
+          <a
+            href={img.src}
+            class="glightbox block overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow"
+            data-gallery="gallery"
+          >
+            <img
+              src={img.src}
+              alt={img.alt}
+              class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300"
+              loading="lazy"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  import GLightbox from 'glightbox';
+  import 'glightbox/dist/css/glightbox.min.css';
+
+  GLightbox({ selector: '.glightbox' });
+</script>

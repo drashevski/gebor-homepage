@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; body: string[]; openPositions: string; noPositions: string }> = {
+  bg: {
+    title: 'Кариера — ГЕБОР ООД',
+    description: 'Присъединете се към екипа на ГЕБОР ООД. Търсим мотивирани специалисти в областта на строителството и инженерството.',
+    heading: 'Кариера',
+    body: [
+      'ГЕБОР ООД непрекъснато се стреми да привлича талантливи и мотивирани специалисти. Ценим стремежа към качество, отговорното отношение към работата и способността за работа в екип.',
+      'Предлагаме добри условия на труд, конкурентно заплащане и възможности за професионално развитие. Нашите служители работят по разнообразни проекти в България и в чужбина.',
+    ],
+    openPositions: 'Актуални позиции',
+    noPositions: 'В момента няма обявени свободни позиции. Ако имате интерес да работите с нас, изпратете ни своята автобиография на посочения имейл адрес.',
+  },
+  de: {
+    title: 'Karriere — GEBOR OOD',
+    description: 'Treten Sie dem Team von GEBOR OOD bei. Wir suchen motivierte Fachleute im Bereich Bauwesen und Ingenieurwissenschaften.',
+    heading: 'Karriere',
+    body: [
+      'GEBOR OOD ist stets bestrebt, talentierte und motivierte Fachleute zu gewinnen. Wir schätzen das Streben nach Qualität, verantwortungsvolles Arbeiten und die Fähigkeit zur Teamarbeit.',
+      'Wir bieten gute Arbeitsbedingungen, wettbewerbsfähige Vergütung und Möglichkeiten zur beruflichen Weiterentwicklung. Unsere Mitarbeiter arbeiten an vielfältigen Projekten in Bulgarien und im Ausland.',
+    ],
+    openPositions: 'Aktuelle Stellen',
+    noPositions: 'Derzeit sind keine offenen Stellen ausgeschrieben. Wenn Sie Interesse haben, bei uns zu arbeiten, senden Sie uns bitte Ihren Lebenslauf an die angegebene E-Mail-Adresse.',
+  },
+  en: {
+    title: 'Career — GEBOR OOD',
+    description: 'Join the GEBOR OOD team. We are looking for motivated specialists in construction and engineering.',
+    heading: 'Career',
+    body: [
+      'GEBOR OOD continuously strives to attract talented and motivated professionals. We value the pursuit of quality, responsible work, and the ability to work as part of a team.',
+      'We offer good working conditions, competitive remuneration and opportunities for professional development. Our employees work on diverse projects in Bulgaria and abroad.',
+    ],
+    openPositions: 'Open Positions',
+    noPositions: 'No positions are currently advertised. If you are interested in working with us, please send your CV to the email address provided.',
+  },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="career">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+      <div class="space-y-4 text-gray-700 leading-relaxed mb-10">
+        {c.body.map((p) => <p>{p}</p>)}
+      </div>
+      <h2 class="text-xl font-heading font-semibold text-primary-500 mb-4">{c.openPositions}</h2>
+      <div class="bg-gray-50 border border-gray-200 rounded-xl p-8 text-center text-gray-500">
+        {c.noPositions}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

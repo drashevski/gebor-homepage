@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSlider from '../HeroSlider.astro';
+import { t, getLocalizedUrl } from '../../utils/i18n';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const titles: Record<string, string> = {
+  bg: 'ГЕБОР ООД — Строителство и ремонти',
+  de: 'GEBOR OOD — Bau und Renovierung',
+  en: 'GEBOR OOD — Construction and Renovation',
+};
+
+const descriptions: Record<string, string> = {
+  bg: 'ГЕБОР ООД — строителство, ремонти и реконструкция на жилищни, обществени и промишлени сгради от 1992 г.',
+  de: 'GEBOR OOD — Bau, Renovierung und Sanierung von Wohn-, Gewerbe- und Industriegebäuden seit 1992.',
+  en: 'GEBOR OOD — construction, renovation and redevelopment of residential, public and industrial buildings since 1992.',
+};
+
+const slides = [
+  {
+    image: '/images/hero/hero-2.jpg',
+    alt: 'GEBOR construction project',
+    title: 'GEBOR OOD',
+    subtitle: locale === 'bg' ? 'Строим от 1992 г.' : locale === 'de' ? 'Seit 1992 im Bauwesen' : 'Building since 1992',
+  },
+  {
+    image: '/images/hero/hero-3.jpg',
+    alt: 'Sustainable construction',
+    title: locale === 'bg' ? 'Устойчиво строителство' : locale === 'de' ? 'Nachhaltiges Bauen' : 'Sustainable Construction',
+  },
+  {
+    image: '/images/hero/hero-1.jpg',
+    alt: 'SHAWL-HOUSE passive building',
+    title: locale === 'bg' ? 'Енергийна ефективност' : locale === 'de' ? 'Energieeffizienz' : 'Energy Efficiency',
+  },
+];
+
+const features = [
+  {
+    title: t(locale, 'nav.services'),
+    description: locale === 'bg' ? 'Консултации и проектиране' : locale === 'de' ? 'Beratung und Planung' : 'Consulting and planning',
+    link: getLocalizedUrl(locale, 'services'),
+  },
+  {
+    title: t(locale, 'nav.portfolio'),
+    description: locale === 'bg' ? 'Нашите завършени проекти' : locale === 'de' ? 'Unsere abgeschlossenen Projekte' : 'Our completed projects',
+    link: getLocalizedUrl(locale, 'portfolio'),
+  },
+  {
+    title: t(locale, 'nav.construction'),
+    description: locale === 'bg' ? 'Нискоенергийно и пасивно строителство' : locale === 'de' ? 'Niedrigenergie- und Passivbau' : 'Low-energy and passive construction',
+    link: getLocalizedUrl(locale, 'construction'),
+  },
+];
+---
+
+<BaseLayout title={titles[locale]} description={descriptions[locale]} locale={locale} pageId="home">
+  <HeroSlider slides={slides} />
+
+  <!-- Features section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {features.map((feature) => (
+          <a href={feature.link} class="group bg-white rounded-xl shadow-md hover:shadow-xl p-8 transition-all">
+            <h3 class="text-xl font-heading font-bold text-primary-500 mb-3 group-hover:text-accent-500 transition-colors">
+              {feature.title}
+            </h3>
+            <p class="text-gray-600">{feature.description}</p>
+            <span class="inline-block mt-4 text-accent-500 font-medium group-hover:translate-x-1 transition-transform">
+              {t(locale, 'common.readMore')} &rarr;
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About preview -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-heading font-bold text-primary-500 mb-6">
+        {locale === 'bg' ? 'Добре дошли в ГЕБОР' : locale === 'de' ? 'Willkommen bei GEBOR' : 'Welcome to GEBOR'}
+      </h2>
+      <p class="max-w-3xl mx-auto text-gray-600 text-lg leading-relaxed">
+        {locale === 'bg'
+          ? 'ГЕБОР ООД е основано през октомври 1992 г. Основна дейност на дружеството е строителство, ремонт и реконструкция на жилищни, обществени и промишлени сгради. Член на Българската строителна камара от 1994 г.'
+          : locale === 'de'
+            ? 'GEBOR OOD wurde im Oktober 1992 gegründet. Die Haupttätigkeit des Unternehmens umfasst Bau, Renovierung und Sanierung von Wohn-, Gewerbe- und Industriegebäuden. Mitglied der Bulgarischen Baukammer seit 1994.'
+            : 'GEBOR OOD was founded in October 1992. The company\'s main activity is construction, renovation and redevelopment of residential, public and industrial buildings. Member of the Bulgarian Construction Chamber since 1994.'}
+      </p>
+      <a
+        href={getLocalizedUrl(locale, 'about')}
+        class="inline-block mt-8 px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-lg transition-colors"
+      >
+        {t(locale, 'common.readMore')}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

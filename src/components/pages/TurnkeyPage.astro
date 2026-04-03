@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; body: string[] }> = {
+  bg: {
+    title: 'Строителство до ключ — ГЕБОР ООД',
+    description: 'ГЕБОР ООД предлага строителство до ключ — от проект до въвеждане в експлоатация. Индивидуален подход и качество.',
+    heading: 'Строителство до ключ',
+    body: [
+      'ГЕБОР ООД предлага пълен цикъл на строителство — от изготвяне на проектна документация до предаване на завършения обект. Всеки проект се реализира при стриктно спазване на нормативните изисквания и договорените срокове.',
+      'Нашите специалисти управляват целия строителен процес: земни работи, конструктивни работи, грубо строителство, довършителни работи, монтаж на инсталации и озеленяване на прилежащия терен.',
+      'Работим с доказани подизпълнители и доставчици на качествени строителни материали, което гарантира трайност и надеждност на всяка постройка.',
+      'Свържете се с нас за безплатна консултация и индивидуална оферта.',
+    ],
+  },
+  de: {
+    title: 'Schlüsselfertiges Bauen — GEBOR OOD',
+    description: 'GEBOR OOD bietet schlüsselfertiges Bauen — vom Entwurf bis zur Übergabe. Individueller Ansatz und hohe Qualität.',
+    heading: 'Schlüsselfertiges Bauen',
+    body: [
+      'GEBOR OOD bietet einen vollständigen Bauzyklus — von der Erstellung der Projektdokumentation bis zur Übergabe des fertigen Objekts. Jedes Projekt wird unter strikter Einhaltung der gesetzlichen Anforderungen und vereinbarten Fristen realisiert.',
+      'Unsere Spezialisten koordinieren den gesamten Bauprozess: Erdarbeiten, Konstruktionsarbeiten, Rohbau, Ausbau, Installation von Versorgungsleitungen und Begrünung des angrenzenden Geländes.',
+      'Wir arbeiten mit bewährten Subunternehmern und Lieferanten hochwertiger Baumaterialien zusammen, was die Dauerhaftigkeit und Zuverlässigkeit jedes Bauwerks gewährleistet.',
+      'Kontaktieren Sie uns für eine kostenlose Beratung und ein individuelles Angebot.',
+    ],
+  },
+  en: {
+    title: 'Turnkey Building — GEBOR OOD',
+    description: 'GEBOR OOD offers complete turnkey construction — from design to handover. Individual approach and quality craftsmanship.',
+    heading: 'Turnkey Building',
+    body: [
+      'GEBOR OOD offers a complete construction cycle — from preparing project documentation to handing over the finished building. Every project is executed in strict compliance with regulatory requirements and agreed timelines.',
+      'Our specialists manage the entire construction process: groundwork, structural works, shell construction, finishing works, installation of utility systems, and landscaping of the surrounding area.',
+      'We work with proven subcontractors and suppliers of quality building materials, guaranteeing the durability and reliability of every structure.',
+      'Contact us for a free consultation and personalised quote.',
+    ],
+  },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="turnkey">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+          <div class="space-y-4 text-gray-700 leading-relaxed">
+            {c.body.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div>
+          <img src="/images/sections/construction.jpg" alt="Turnkey construction" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

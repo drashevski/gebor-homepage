@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Locale } from '../../i18n/routes';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+
+const content: Record<Locale, { title: string; description: string; heading: string; body: string[] }> = {
+  bg: {
+    title: 'Саниране и реконструкции — ГЕБОР ООД',
+    description: 'Богат опит в саниране и реконструкции на жилищни и обществени сгради. ГЕБОР ООД — индивидуален подход към всеки обект.',
+    heading: 'Саниране и реконструкции',
+    body: [
+      'Фирмата има богат опит в извършване на строително-ремонтни дейности и саниране. Към всеки обект се подхожда индивидуално с оглед на разнообразните условия и изисквания.',
+      'Техническото ръководство на фирмата е в състояние да предложи цялостни решения за санирането на отделни елементи от конструкцията на сградата, вкл. термо- и хидроизолация на покриви, тераси, мазета, санирането на фасади с минерална мазилка или лепена топлоизолационна система (WDVS), саниране на балкони, подмяна на прозорци и врати и подмяна на ВиК и ел. инсталации.',
+      'Освен ремонтни работи, ГЕБОР ООД предлага и пълна реконструкция на сгради — надстрояване, преустройства и промяна на предназначението им.',
+      'Очакваме Вашите запитвания.',
+    ],
+  },
+  de: {
+    title: 'Sanierung und Instandsetzung — GEBOR OOD',
+    description: 'Umfangreiche Erfahrung in der Sanierung und Instandsetzung von Wohn- und Gewerbegebäuden. GEBOR OOD — individueller Ansatz für jedes Objekt.',
+    heading: 'Sanierung und Instandsetzung',
+    body: [
+      'Die Firma verfügt über reiche Erfahrung in der Ausführung von Bau- und Reparaturarbeiten sowie der Sanierung. Auf jedes Objekt wird individuell mit Hinblick auf die unterschiedlichen Umstände und Anforderungen eingegangen.',
+      'Die technische Leitung des Unternehmens ist in der Lage, umfassende Lösungen für die Sanierung einzelner Bauteile anzubieten, einschließlich Wärme- und Feuchtigkeitsisolierung von Dächern, Terrassen und Kellern, Fassadensanierung mit Mineralputz oder geklebtem Wärmedämmsystem (WDVS), Sanierung von Balkonen, Austausch von Fenstern und Türen sowie Erneuerung der Sanitär- und Elektroanlagen.',
+      'Neben Renovierungsarbeiten bietet GEBOR OOD auch eine vollständige Gebäudesanierung an — Aufstockungen, Umbauten und Nutzungsänderungen.',
+      'Wir freuen uns auf Ihre Anfragen.',
+    ],
+  },
+  en: {
+    title: 'Redevelopment and Reconstruction — GEBOR OOD',
+    description: 'Extensive experience in renovation and reconstruction of residential and public buildings. GEBOR OOD — individual approach for every project.',
+    heading: 'Redevelopment and Reconstruction',
+    body: [
+      'The company has extensive experience in construction and renovation work. Each project is approached individually, taking into account the specific conditions and requirements.',
+      'The technical management is able to offer comprehensive solutions for renovating individual structural elements, including thermal and waterproofing of roofs, terraces and basements, façade renovation with mineral render or bonded insulation systems (ETICS/WDVS), balcony renovation, replacement of windows and doors, and renewal of plumbing and electrical installations.',
+      'In addition to renovation work, GEBOR OOD also offers full building reconstruction — extensions, conversions and changes of use.',
+      'We look forward to your enquiries.',
+    ],
+  },
+};
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="renovation">
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
+          <div class="space-y-4 text-gray-700 leading-relaxed">
+            {c.body.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div>
+          <img src="/images/sections/construction.jpg" alt="Renovation work" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

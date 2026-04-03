@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../Gallery.astro';
+import { t } from '../../utils/i18n';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const content: Record<string, { title: string; description: string }> = {
+  bg: { title: 'Галерия — ГЕБОР ООД', description: 'Фотогалерия на завършени проекти на ГЕБОР ООД.' },
+  de: { title: 'Bildgalerie — GEBOR OOD', description: 'Fotogalerie abgeschlossener Projekte von GEBOR OOD.' },
+  en: { title: 'Gallery — GEBOR OOD', description: 'Photo gallery of completed projects by GEBOR OOD.' },
+};
+
+const categories: Record<string, Record<string, string>> = {
+  Mladost:             { bg: 'Жилищна сграда, кв. Младост 2', de: 'Wohngebäude Mladost 2', en: 'Residential Building, Mladost 2' },
+  Gorna_Banya:         { bg: 'Жилищна сграда, кв. Горна Баня', de: 'Wohngebäude Gorna Banya', en: 'Residential Building, Gorna Banya' },
+  Obzor:               { bg: 'Хотелски комплекс, Обзор', de: 'Hotelkomplex, Obzor', en: 'Hotel Complex, Obzor' },
+  Krasno_Selo:         { bg: 'Жилищна сграда, кв. Красно село', de: 'Wohngebäude Krasno Selo', en: 'Residential Building, Krasno Selo' },
+  SU_Kliment_Ohridski: { bg: 'Библиотека, СУ Климент Охридски', de: 'Bibliothek, SU Kliment Ohridski', en: 'Library, SU Kliment Ohridski' },
+  Breznik:             { bg: 'Църква "Св. Георги", Брезник', de: 'Kirche St. Georg, Bresnik', en: 'St. George Church, Breznik' },
+  Yana_Yazova:         { bg: 'Жилищна сграда, ул. Яна Язова', de: 'Wohngebäude, Yana Yazova', en: 'Residential Building, Yana Yazova' },
+  Bojuriste:           { bg: 'Строителен обект, Божурище', de: 'Bauprojekt, Bozhurischte', en: 'Construction Site, Bojuriste' },
+  Borovets:            { bg: 'Строителен обект, Боровец', de: 'Bauprojekt, Borovets', en: 'Construction Site, Borovets' },
+  Ingolstadt:          { bg: 'Проект, Инголщат, Германия', de: 'Projekt, Ingolstadt, Deutschland', en: 'Project, Ingolstadt, Germany' },
+  SHAWL_HOUSE:         { bg: 'SHAWL HOUSE — Пасивна жилищна сграда', de: 'SHAWL HOUSE — Passivwohnhaus', en: 'SHAWL HOUSE — Passive Residential Building' },
+};
+
+// Build image list from all gallery folders
+const galleryImages = [
+  // Mladost
+  { src: '/images/gallery/Mladost/DSC_2158.jpg', alt: 'Mladost residential building', category: categories.Mladost[locale] },
+  { src: '/images/gallery/Mladost/DSC_2159.jpg', alt: 'Mladost residential building', category: categories.Mladost[locale] },
+  { src: '/images/gallery/Mladost/DSC_2174.jpg', alt: 'Mladost residential building', category: categories.Mladost[locale] },
+  { src: '/images/gallery/Mladost/RoyalHouse1.jpg', alt: 'Royal House Mladost', category: categories.Mladost[locale] },
+  { src: '/images/gallery/Mladost/RoyalHouse2.jpg', alt: 'Royal House Mladost', category: categories.Mladost[locale] },
+  { src: '/images/gallery/Mladost/RoyalHouse3.jpg', alt: 'Royal House Mladost', category: categories.Mladost[locale] },
+  { src: '/images/gallery/Mladost/RoyalHouse4.jpg', alt: 'Royal House Mladost', category: categories.Mladost[locale] },
+  { src: '/images/gallery/Mladost/RoyalHouse5.jpg', alt: 'Royal House Mladost', category: categories.Mladost[locale] },
+  // Gorna Banya
+  { src: '/images/gallery/Gorna_Banya/DSC_0788.jpg', alt: 'Gorna Banya building', category: categories.Gorna_Banya[locale] },
+  { src: '/images/gallery/Gorna_Banya/DSC_0789.jpg', alt: 'Gorna Banya building', category: categories.Gorna_Banya[locale] },
+  { src: '/images/gallery/Gorna_Banya/DSC_0793.jpg', alt: 'Gorna Banya building', category: categories.Gorna_Banya[locale] },
+  { src: '/images/gallery/Gorna_Banya/DSC_0800.jpg', alt: 'Gorna Banya building', category: categories.Gorna_Banya[locale] },
+  { src: '/images/gallery/Gorna_Banya/DSC_0801.jpg', alt: 'Gorna Banya building', category: categories.Gorna_Banya[locale] },
+  { src: '/images/gallery/Gorna_Banya/DSC_0844.jpg', alt: 'Gorna Banya facade', category: categories.Gorna_Banya[locale] },
+  { src: '/images/gallery/Gorna_Banya/DSC_0845.jpg', alt: 'Gorna Banya facade', category: categories.Gorna_Banya[locale] },
+  // Obzor
+  { src: '/images/gallery/Obzor/VIZ1.jpg', alt: 'Casablanca hotel complex Obzor', category: categories.Obzor[locale] },
+  { src: '/images/gallery/Obzor/VIZ2.jpg', alt: 'Casablanca hotel complex Obzor', category: categories.Obzor[locale] },
+  { src: '/images/gallery/Obzor/VIZ3.jpg', alt: 'Casablanca hotel complex Obzor', category: categories.Obzor[locale] },
+  { src: '/images/gallery/Obzor/VIZ4.jpg', alt: 'Casablanca hotel complex Obzor', category: categories.Obzor[locale] },
+  // Krasno Selo
+  { src: '/images/gallery/Krasno_Selo/DSC_2143.jpg', alt: 'Krasno Selo building', category: categories.Krasno_Selo[locale] },
+  { src: '/images/gallery/Krasno_Selo/DSC_2144.jpg', alt: 'Krasno Selo building', category: categories.Krasno_Selo[locale] },
+  { src: '/images/gallery/Krasno_Selo/DSC_2149.jpg', alt: 'Krasno Selo building', category: categories.Krasno_Selo[locale] },
+  { src: '/images/gallery/Krasno_Selo/DSC_2150.jpg', alt: 'Krasno Selo building', category: categories.Krasno_Selo[locale] },
+  { src: '/images/gallery/Krasno_Selo/FDSC_2146.jpg', alt: 'Krasno Selo building', category: categories.Krasno_Selo[locale] },
+  // SU Kliment Ohridski
+  { src: '/images/gallery/SU_Kliment_Ohridski/DSC_0001.jpg', alt: 'SU library reconstruction', category: categories.SU_Kliment_Ohridski[locale] },
+  { src: '/images/gallery/SU_Kliment_Ohridski/DSC_0002.jpg', alt: 'SU library reconstruction', category: categories.SU_Kliment_Ohridski[locale] },
+  { src: '/images/gallery/SU_Kliment_Ohridski/DSC_0003.jpg', alt: 'SU library reconstruction', category: categories.SU_Kliment_Ohridski[locale] },
+  { src: '/images/gallery/SU_Kliment_Ohridski/DSC_0344.jpg', alt: 'SU library reconstruction', category: categories.SU_Kliment_Ohridski[locale] },
+  { src: '/images/gallery/SU_Kliment_Ohridski/DSC_0349.jpg', alt: 'SU library interior', category: categories.SU_Kliment_Ohridski[locale] },
+  { src: '/images/gallery/SU_Kliment_Ohridski/DSC_0357.jpg', alt: 'SU library interior', category: categories.SU_Kliment_Ohridski[locale] },
+  { src: '/images/gallery/SU_Kliment_Ohridski/DSC_0388.jpg', alt: 'SU library exterior', category: categories.SU_Kliment_Ohridski[locale] },
+  { src: '/images/gallery/SU_Kliment_Ohridski/20120912_0066.jpg', alt: 'SU library exterior', category: categories.SU_Kliment_Ohridski[locale] },
+  // Breznik
+  { src: '/images/gallery/Breznik/DSC_0010.jpg', alt: 'Breznik church reconstruction', category: categories.Breznik[locale] },
+  { src: '/images/gallery/Breznik/DSC_0011.jpg', alt: 'Breznik church reconstruction', category: categories.Breznik[locale] },
+  { src: '/images/gallery/Breznik/DSC_0557.jpg', alt: 'Breznik church exterior', category: categories.Breznik[locale] },
+  { src: '/images/gallery/Breznik/DSC_0559.jpg', alt: 'Breznik church exterior', category: categories.Breznik[locale] },
+  { src: '/images/gallery/Breznik/DSC_0563.jpg', alt: 'Breznik church exterior', category: categories.Breznik[locale] },
+  { src: '/images/gallery/Breznik/DSC_0566.jpg', alt: 'Breznik church exterior', category: categories.Breznik[locale] },
+  // Yana Yazova
+  { src: '/images/gallery/Yana_Yazova/DSC_0100.jpg', alt: 'Yana Yazova building', category: categories.Yana_Yazova[locale] },
+  { src: '/images/gallery/Yana_Yazova/DSC_0101.jpg', alt: 'Yana Yazova building', category: categories.Yana_Yazova[locale] },
+  { src: '/images/gallery/Yana_Yazova/DSC_2156.jpg', alt: 'Yana Yazova building', category: categories.Yana_Yazova[locale] },
+  { src: '/images/gallery/Yana_Yazova/3_1.jpg', alt: 'Yana Yazova apartment', category: categories.Yana_Yazova[locale] },
+  { src: '/images/gallery/Yana_Yazova/3_2.jpg', alt: 'Yana Yazova apartment', category: categories.Yana_Yazova[locale] },
+  { src: '/images/gallery/Yana_Yazova/3_3.jpg', alt: 'Yana Yazova apartment', category: categories.Yana_Yazova[locale] },
+  { src: '/images/gallery/Yana_Yazova/3_4.jpg', alt: 'Yana Yazova apartment', category: categories.Yana_Yazova[locale] },
+  { src: '/images/gallery/Yana_Yazova/3_5.jpg', alt: 'Yana Yazova apartment', category: categories.Yana_Yazova[locale] },
+  { src: '/images/gallery/Yana_Yazova/3_6.jpg', alt: 'Yana Yazova apartment', category: categories.Yana_Yazova[locale] },
+  // Bojuriste
+  { src: '/images/gallery/Bojuriste/DSC_2103.jpg', alt: 'Bojuriste construction site', category: categories.Bojuriste[locale] },
+  { src: '/images/gallery/Bojuriste/DSC_2104.jpg', alt: 'Bojuriste construction site', category: categories.Bojuriste[locale] },
+  { src: '/images/gallery/Bojuriste/DSC_2106.jpg', alt: 'Bojuriste construction site', category: categories.Bojuriste[locale] },
+  { src: '/images/gallery/Bojuriste/DSC_2110.jpg', alt: 'Bojuriste construction site', category: categories.Bojuriste[locale] },
+  { src: '/images/gallery/Bojuriste/DSC_2115.jpg', alt: 'Bojuriste construction site', category: categories.Bojuriste[locale] },
+  // Borovets
+  { src: '/images/gallery/Borovets/DSC_1656.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1659.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1661.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1663.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1664.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1665.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1691.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1692.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1696.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  { src: '/images/gallery/Borovets/DSC_1697.jpg', alt: 'Borovets construction', category: categories.Borovets[locale] },
+  // Ingolstadt
+  { src: '/images/gallery/Ingolstadt/DSC_0318.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0328.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0372.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0386.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0402.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0410.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0415.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0418.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0423.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  { src: '/images/gallery/Ingolstadt/DSC_0424.jpg', alt: 'Ingolstadt project', category: categories.Ingolstadt[locale] },
+  // SHAWL HOUSE
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PERSPECTIVE1.jpg', alt: 'SHAWL HOUSE perspective', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PERSPECTIVE2.jpg', alt: 'SHAWL HOUSE perspective', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL HOUSE_01.jpg', alt: 'SHAWL HOUSE exterior', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL HOUSE_02.jpg', alt: 'SHAWL HOUSE exterior', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_SOUTH-ELEVATION.jpg', alt: 'SHAWL HOUSE south elevation', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_NORTH-ELEVATION.jpg', alt: 'SHAWL HOUSE north elevation', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_EAST-ELEVATION.jpg', alt: 'SHAWL HOUSE east elevation', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_WEST-ELEVATION.jpg', alt: 'SHAWL HOUSE west elevation', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PLAN1.jpg', alt: 'SHAWL HOUSE floor plan 1', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_PLAN2.jpg', alt: 'SHAWL HOUSE floor plan 2', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_SECTION.jpg', alt: 'SHAWL HOUSE section', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_DETAIL-SECTION.jpg', alt: 'SHAWL HOUSE detail section', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_SCHEMES.jpg', alt: 'SHAWL HOUSE schemes', category: categories.SHAWL_HOUSE[locale] },
+  { src: '/images/gallery/SHAWL_HOUSE/SHAWL-HOUSE_SIMULATION.jpg', alt: 'SHAWL HOUSE energy simulation', category: categories.SHAWL_HOUSE[locale] },
+];
+
+const c = content[locale];
+---
+
+<BaseLayout title={c.title} description={c.description} locale={locale} pageId="gallery">
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-12">{t(locale, 'nav.gallery')}</h1>
+      <Gallery images={galleryImages} />
+    </div>
+  </section>
+</BaseLayout>
