@@ -61,6 +61,12 @@ const features = [
 ---
 
 <BaseLayout title={titles[locale]} description={descriptions[locale]} locale={locale} pageId="home">
+  <!-- Preload LCP image -->
+  <link slot="head" rel="preload" as="image" href="/images/hero/hero-2.jpg" />
+
+  <!-- Visually hidden h1 as first heading in DOM for correct heading order -->
+  <h1 class="sr-only">{titles[locale]}</h1>
+
   <HeroSlider slides={slides} />
 
   <!-- Features section -->
@@ -69,11 +75,11 @@ const features = [
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {features.map((feature) => (
           <a href={feature.link} class="group bg-white rounded-xl shadow-md hover:shadow-xl p-8 transition-all">
-            <h3 class="text-xl font-heading font-bold text-primary-500 mb-3 group-hover:text-accent-500 transition-colors">
+            <h2 class="text-xl font-heading font-bold text-primary-500 mb-3 group-hover:text-accent-700 transition-colors">
               {feature.title}
-            </h3>
+            </h2>
             <p class="text-gray-600">{feature.description}</p>
-            <span class="inline-block mt-4 text-accent-500 font-medium group-hover:translate-x-1 transition-transform">
+            <span class="inline-block mt-4 text-accent-700 font-medium group-hover:translate-x-1 transition-transform">
               {t(locale, 'common.readMore')} &rarr;
             </span>
           </a>
@@ -85,9 +91,9 @@ const features = [
   <!-- About preview -->
   <section class="py-16">
     <div class="max-w-7xl mx-auto px-4 text-center">
-      <h1 class="text-3xl font-heading font-bold text-primary-500 mb-6">
+      <h2 class="text-3xl font-heading font-bold text-primary-500 mb-6">
         {locale === 'bg' ? 'Строителство и ремонти от София — ГЕБОР ООД' : locale === 'de' ? 'Bau und Renovierung aus Sofia — GEBOR OOD' : 'Construction and Renovation from Sofia — GEBOR OOD'}
-      </h1>
+      </h2>
       <p class="max-w-3xl mx-auto text-gray-600 text-lg leading-relaxed">
         {locale === 'bg'
           ? 'Основана в София през 1992 г., ГЕБОР ООД е специализирана в строителство, ремонти и реконструкция на жилищни, обществени и промишлени сгради в България и Германия. С над 30 години опит и членство в Българската строителна камара от 1994 г., ние гарантираме качество и надеждност.'
@@ -97,6 +103,7 @@ const features = [
       </p>
       <a
         href={getLocalizedUrl(locale, 'about')}
+        aria-label={locale === 'bg' ? 'Научете повече за ГЕБОР ООД' : locale === 'de' ? 'Mehr über GEBOR OOD erfahren' : 'Learn more about GEBOR OOD'}
         class="inline-block mt-8 px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-lg transition-colors"
       >
         {t(locale, 'common.readMore')}

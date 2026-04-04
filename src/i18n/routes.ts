@@ -22,7 +22,6 @@ export type PageId =
   // Construction submenu
   | 'construction-engineering'
   | 'geb2d'
-  | 'downloads'
   // Contact submenu
   | 'career'
   | 'partners';
@@ -53,7 +52,6 @@ export const routes: Record<PageId, Record<Locale, string>> = {
   // Construction submenu
   'construction-engineering': { bg: 'stroitelno-injenerstvo',  de: 'ingenieurbau',                  en: 'civil-engineering' },
   geb2d:                   { bg: 'geb-fem-bg',                 de: 'geb-fem-de',                    en: 'geb2d-en' },
-  downloads:               { bg: 'downloads',                  de: 'downloads-de',                  en: 'downloads-en' },
   // Contact submenu
   career:                  { bg: 'kariera',                    de: 'karriere',                      en: 'career' },
   partners:                { bg: 'partners',                   de: 'partner',                       en: 'partners' },
@@ -73,7 +71,7 @@ export const mainNav: NavItem[] = [
   { id: 'home',         labelKey: 'nav.mainHome',         children: ['about', 'team', 'references', 'gallery'] },
   { id: 'services',     labelKey: 'nav.mainServices',        children: ['renovation', 'turnkey', 'assessment'],              showParentInDropdown: true },
   { id: 'portfolio',    labelKey: 'nav.mainProjects',      children: ['shawl-house', 'current-projects'],                  showParentInDropdown: true },
-  { id: 'construction', labelKey: 'nav.mainConstruction',  children: ['construction-engineering', 'geb2d', 'downloads'],   showParentInDropdown: true },
+  { id: 'construction', labelKey: 'nav.mainConstruction',  children: ['construction-engineering', 'geb2d'],   showParentInDropdown: true },
   { id: 'contact',      labelKey: 'nav.mainContact',       children: ['career', 'partners'],                                   showParentInDropdown: true },
 ];
 
@@ -82,6 +80,6 @@ export const allPages: PageId[] = [
   'home', 'about', 'team', 'references', 'gallery',
   'services', 'renovation', 'turnkey', 'assessment',
   'portfolio', 'shawl-house', 'current-projects',
-  'construction', 'construction-engineering', 'geb2d', 'downloads',
+  'construction', 'construction-engineering', 'geb2d',
   'contact', 'career', 'partners',
 ];
