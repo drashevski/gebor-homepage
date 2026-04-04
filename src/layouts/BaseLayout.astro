@@ -32,7 +32,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     {alternates.map(({ locale: altLocale, url }) => (
       <link rel="alternate" hreflang={altLocale} href={new URL(url, Astro.site).href} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={new URL('/bg/', Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
