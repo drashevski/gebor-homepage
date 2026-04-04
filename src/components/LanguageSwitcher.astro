@@ -9,6 +9,7 @@ interface Props {
 
 const { locale, pageId } = Astro.props;
 const locales: Locale[] = ['bg', 'de', 'en'];
+const localeLabels: Record<Locale, string> = { bg: 'Български', de: 'Deutsch', en: 'English' };
 ---
 
 <nav aria-label="Language switcher" class="flex items-center gap-1 text-sm">
@@ -24,6 +25,7 @@ const locales: Locale[] = ['bg', 'de', 'en'];
             : 'text-gray-600 hover:text-primary-500',
         ]}
         aria-current={l === locale ? 'true' : undefined}
+        aria-label={localeLabels[l]}
       >
         {l}
       </a>
