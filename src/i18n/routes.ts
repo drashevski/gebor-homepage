@@ -74,7 +74,7 @@ export const mainNav: NavItem[] = [
   { id: 'services',     labelKey: 'nav.mainServices',        children: ['renovation', 'turnkey', 'assessment'],              showParentInDropdown: true },
   { id: 'portfolio',    labelKey: 'nav.mainProjects',      children: ['shawl-house', 'current-projects'],                  showParentInDropdown: true },
   { id: 'construction', labelKey: 'nav.mainConstruction',  children: ['construction-engineering', 'geb2d', 'downloads'],   showParentInDropdown: true },
-  { id: 'contact',      labelKey: 'nav.mainContact',       children: ['career', 'partners'] },
+  { id: 'contact',      labelKey: 'nav.mainContact',       children: ['career', 'partners'],                                   showParentInDropdown: true },
 ];
 
 /** Flat list of all page IDs in order (for footer, sitemap etc.) */

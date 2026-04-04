@@ -16,7 +16,7 @@ const copyright = t(locale, 'footer.copyright').replace('{year}', String(year));
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <!-- Company info -->
       <div>
-        <h3 class="text-white text-sm font-heading font-bold mb-2 uppercase tracking-wider">GEBOR OOD</h3>
+        <h3 class="text-white text-sm font-heading font-bold mb-2 uppercase tracking-wider">{locale === 'bg' ? 'ГЕБОР ООД' : 'GEBOR OOD'}</h3>
         <address class="not-italic text-sm space-y-2">
           <p>{t(locale, 'footer.address')}</p>
           <p>
