@@ -74,6 +74,8 @@ const { locale } = Astro.props;
     ></textarea>
   </div>
 
+  <div class="h-captcha" data-captcha="true"></div>
+
   <button
     type="submit"
     class="w-full md:w-auto px-8 py-3 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-lg transition-colors"
@@ -89,6 +91,8 @@ const { locale } = Astro.props;
   </div>
 </form>
 
+<script is:inline src="https://web3forms.com/client/script.js" async defer></script>
+
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement;
   form?.addEventListener('submit', async (e) => {
@@ -97,6 +101,12 @@ const { locale } = Astro.props;
     const error = document.getElementById('form-error');
     success?.classList.add('hidden');
     error?.classList.add('hidden');
+
+    const hCaptcha = form.querySelector('textarea[name=h-captcha-response]') as HTMLTextAreaElement;
+    if (!hCaptcha?.value) {
+      error?.classList.remove('hidden');
+      return;
+    }
 
     try {
       const res = await fetch(form.action, {
