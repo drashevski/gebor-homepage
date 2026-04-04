@@ -5,38 +5,79 @@ import type { Locale } from '../../i18n/routes';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 
-const content: Record<Locale, { title: string; description: string; heading: string; body: string[] }> = {
+const content: Record<Locale, {
+  title: string;
+  description: string;
+  heading: string;
+  sections: { heading: string; body: string }[];
+}> = {
   bg: {
     title: 'Строително инженерство — ГЕБОР ООД',
     description: 'ГЕБОР ООД предлага пълен спектър от строително-инженерни услуги — проектиране, надзор и изпълнение на конструкции.',
     heading: 'Строително инженерство',
-    body: [
-      'ГЕБОР ООД предлага цялостни услуги в областта на строителното инженерство — от проектиране на конструкции и фундаменти до ръководство и надзор на строителните работи.',
-      'Нашите инженери имат дългогодишен опит в проектирането и изпълнението на стоманобетонни, стоманени и дървени конструкции за жилищни, обществени и промишлени сгради.',
-      'Предлагаме инженерни консултации, оценки на съществуващи конструкции, изготвяне на конструктивни проекти и технически надзор по време на строителството.',
-      'Разполагаме с модерен софтуер за моделиране и изчисляване на конструкции, включително метода на крайните елементи (МКЕ).',
+    sections: [
+      {
+        heading: 'Защо строителство?',
+        body: 'Инженерството изглежда на някои скучно и сухо - сякаш сред безкрайните сметки няма място за артистичност, творчество и одухотвореност. Но именно строителният инженер е човекът, на когото се разчита чрез всеотдайност и съобразителност да не остави нито една добра идея само на думи. Влагайки от себе си инженерната иновативност отговаря и на най-смелите и нестандартни проекти, за да се изградят под техните ръце сгради, пътища, мостове, тунели. От нищо се прави нещо.',
+      },
+      {
+        heading: 'Само се строи ли?',
+        body: 'В областта на строителството се крият множество дейности, които остават скрити за невъоръженото око. Строителният отрасъл е един от най-значимо променилите се за последните 30 години, като същевременно не е загубил основното си призвание. Организацията и прекия контрол на строителната площадка чрез техническия ръководител работи ръка за ръка с прецизните изчисления и планове на проектанта. Разработваните компютърни модели и симулации трябва да се съчетават с напрегнати обществени обсъждания и предприемачески хъс и устрем. Транспорт, екология, строително право, икономика и администрация, градско и извънградско планиране и интегрирана инфраструктура. Познания в тези области са само част от предпоставките за най-важната цел на всеки инженер — да реши всеки поставен проблем по най-рационалния и полезен за всички начин.',
+      },
+      {
+        heading: 'Какви са перспективите пред строителното инженерство?',
+        body: 'Съществува максимата, че за строителните инженери работа винаги е имало и ще продължава да има, като се търсят все повече и повече висококвалифицирани професионалисти. Интегрираните проекти предполагат взаимодействие между най-различни области, професии и науки. Това създава предпоставки за тясно профилиране в разнородни специализации — от традиционното строителство на сгради и съоръжения през алтернативни енергоизточници, електроника и материалознание, стигайки до самолетостроене и дори медицина. Проблемите във всяка една от тези сфери се характеризират с нуждата от внимание до последния детайл, както и поемането на отговорност за качеството и дълготрайността на създадения продукт.',
+      },
+      {
+        heading: 'Какво изисква професията и какво дава?',
+        body: 'Логична мисъл, упоритост, въображение и мотивация. Крайната цел никога не бива да се губи от полезрението. Инженерът се изгражда като човекът, който има уменията, решителността и волята да се справи с всеки конкретен проблем. Придобиват се и са изключително важни навиците за начин на работа, рационализация, организация и ефективност на труда. Координираната работа в екип и успешните собствени усилия са необходимите условия и гарант за постигането на желания резултат. Все пак за строителните инженери няма такова нещо като „малки грешки".',
+      },
     ],
   },
   de: {
     title: 'Bauingenieurwesen — GEBOR OOD',
     description: 'GEBOR OOD bietet ein vollständiges Spektrum an bauingenieurwissenschaftlichen Dienstleistungen — Planung, Überwachung und Ausführung von Konstruktionen.',
     heading: 'Bauingenieurwesen',
-    body: [
-      'GEBOR OOD bietet umfassende Dienstleistungen im Bereich Bauingenieurwesen — von der Konstruktions- und Fundamentplanung bis zur Bauleitung und Bauüberwachung.',
-      'Unsere Ingenieure verfügen über langjährige Erfahrung in der Planung und Ausführung von Stahlbeton-, Stahl- und Holzkonstruktionen für Wohn-, Gewerbe- und Industriegebäude.',
-      'Wir bieten Ingenieurberatung, Beurteilungen bestehender Konstruktionen, Erstellung von Tragwerksplanungen und technische Überwachung während der Bauphase an.',
-      'Wir verfügen über moderne Software zur Modellierung und Berechnung von Konstruktionen, einschließlich der Finite-Elemente-Methode (FEM).',
+    sections: [
+      {
+        heading: 'Warum Bauingenieurwesen?',
+        body: 'Ingenieurwesen erscheint manchen als trocken und nüchtern — als gäbe es inmitten endloser Berechnungen keinen Platz für Kunstsinn, Kreativität und Begeisterung. Doch gerade der Bauingenieur ist derjenige, auf den man sich verlässt, um mit Hingabe und Einfallsreichtum dafür zu sorgen, dass keine gute Idee nur auf dem Papier bleibt. Durch den persönlichen Einsatz beantwortet die ingenieurmäßige Innovation auch die kühnsten und ungewöhnlichsten Projekte — sodass unter ihren Händen Gebäude, Straßen, Brücken und Tunnel entstehen. Aus dem Nichts wird etwas.',
+      },
+      {
+        heading: 'Geht es nur ums Bauen?',
+        body: 'Im Bereich des Bauwesens verbergen sich zahlreiche Tätigkeiten, die dem ungeübten Auge verborgen bleiben. Die Baubranche hat sich in den letzten 30 Jahren grundlegend verändert, ohne dabei ihre grundlegende Berufung zu verlieren. Die Organisation und direkte Kontrolle der Baustelle durch den Bauleiter arbeitet Hand in Hand mit den präzisen Berechnungen und Plänen des Planers. Computermodelle und Simulationen müssen mit intensiven öffentlichen Diskussionen und unternehmerischem Schwung kombiniert werden. Transport, Ökologie, Baurecht, Wirtschaft und Verwaltung, Stadt- und Raumplanung sowie integrierte Infrastruktur — Kenntnisse in diesen Bereichen sind nur ein Teil der Voraussetzungen für das wichtigste Ziel jedes Ingenieurs: jedes Problem auf die rationalste und für alle nützlichste Weise zu lösen.',
+      },
+      {
+        heading: 'Wie sind die Perspektiven im Bauingenieurwesen?',
+        body: 'Es gilt die Maxime, dass es für Bauingenieure immer Arbeit gegeben hat und weiterhin geben wird, wobei die Nachfrage nach hochqualifizierten Fachleuten stetig steigt. Integrierte Projekte erfordern die Zusammenarbeit zwischen den unterschiedlichsten Bereichen, Berufen und Wissenschaften. Dies schafft Voraussetzungen für eine enge Spezialisierung in verschiedenen Disziplinen — vom traditionellen Bau von Gebäuden und Anlagen über alternative Energiequellen, Elektronik und Materialwissenschaft bis hin zum Flugzeugbau und sogar zur Medizin. Die Anforderungen in jedem dieser Bereiche sind geprägt von der Notwendigkeit zur Aufmerksamkeit bis ins kleinste Detail sowie der Übernahme von Verantwortung für die Qualität und Langlebigkeit des geschaffenen Produkts.',
+      },
+      {
+        heading: 'Was verlangt der Beruf — und was gibt er?',
+        body: 'Logisches Denken, Ausdauer, Vorstellungsvermögen und Motivation. Das Endziel darf niemals aus den Augen verloren werden. Der Ingenieur entwickelt sich zur Person, die über die Fähigkeiten, Entschlossenheit und den Willen verfügt, jedes konkrete Problem zu bewältigen. Arbeitsgewohnheiten — Rationalisierung, Organisation und Effizienz — werden erworben und sind von größter Bedeutung. Koordinierte Teamarbeit und erfolgreiche eigene Anstrengungen sind die notwendigen Bedingungen und der Garant für das Erreichen des gewünschten Ergebnisses. Schließlich gibt es für Bauingenieure keine „kleinen Fehler".',
+      },
     ],
   },
   en: {
     title: 'Civil Engineering — GEBOR OOD',
     description: 'GEBOR OOD offers a full range of civil engineering services — design, supervision and construction of structures.',
     heading: 'Civil Engineering',
-    body: [
-      'GEBOR OOD offers comprehensive civil engineering services — from structural and foundation design to construction management and supervision.',
-      'Our engineers have extensive experience in the design and construction of reinforced concrete, steel and timber structures for residential, public and industrial buildings.',
-      'We offer engineering consultancy, assessments of existing structures, preparation of structural designs, and technical supervision during construction.',
-      'We use modern software for structural modelling and calculation, including the finite element method (FEM).',
+    sections: [
+      {
+        heading: 'Why Civil Engineering?',
+        body: 'Engineering may seem dull and dry to some — as if there is no room for artistry, creativity, or inspiration amidst endless calculations. But it is the civil engineer who is relied upon, through dedication and ingenuity, to ensure that no good idea remains merely on paper. By investing themselves fully, engineering innovation rises to meet even the boldest and most unconventional projects — bringing into existence buildings, roads, bridges, and tunnels. Something is made from nothing.',
+      },
+      {
+        heading: 'Is it just about building?',
+        body: 'The field of construction conceals many activities that remain invisible to the untrained eye. The construction industry is one of the most significantly transformed over the past 30 years, while never losing sight of its core purpose. The organisation and direct control of the construction site by the site manager works hand in hand with the precise calculations and plans of the designer. Computer models and simulations must be combined with intensive public consultations and entrepreneurial drive. Transport, ecology, construction law, economics and administration, urban and rural planning, and integrated infrastructure — knowledge across these fields is just part of what is needed to achieve every engineer\'s most important goal: to solve every problem in the most rational and beneficial way for all.',
+      },
+      {
+        heading: 'What are the prospects in civil engineering?',
+        body: 'There is a maxim that civil engineers have always had work and always will, with demand for highly qualified professionals continuing to grow. Integrated projects require interaction between the most diverse fields, professions, and sciences. This creates conditions for deep specialisation across varied disciplines — from traditional construction of buildings and structures, through alternative energy sources, electronics, and materials science, all the way to aerospace engineering and even medicine. Every one of these fields is characterised by the need for attention to the last detail, and by responsibility for the quality and longevity of the product created.',
+      },
+      {
+        heading: 'What does the profession require — and what does it offer?',
+        body: 'Logical thinking, perseverance, imagination, and motivation. The ultimate goal must never be lost from sight. The engineer develops into the person who has the skills, determination, and will to tackle any specific problem. Habits of work — rationality, organisation, and efficiency — are acquired and are of the utmost importance. Coordinated teamwork and successful individual effort are the necessary conditions and guarantee for achieving the desired result. After all, for civil engineers there is no such thing as a "small mistake".',
+      },
     ],
   },
 };
@@ -50,13 +91,20 @@ const c = content[locale];
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
         <div>
           <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
-          <div class="space-y-4 text-gray-700 leading-relaxed">
-            {c.body.map((p) => <p>{p}</p>)}
-          </div>
+          <p class="text-gray-700 leading-relaxed">{c.sections[0].body}</p>
         </div>
         <div>
-          <img src="/images/sections/construction.jpg" alt="Civil engineering" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+          <img src="/images/sections/civil-engineering.jpg" alt="Civil engineering" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
         </div>
+      </div>
+
+      <div class="space-y-10">
+        {c.sections.slice(1).map((section) => (
+          <div>
+            <h2 class="text-xl font-heading font-bold text-primary-500 mb-3">{section.heading}</h2>
+            <p class="text-gray-700 leading-relaxed">{section.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

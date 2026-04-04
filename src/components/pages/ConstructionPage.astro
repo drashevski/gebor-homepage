@@ -78,7 +78,7 @@ const c = content[locale];
 <BaseLayout title={c.title} description={c.description} locale={locale} pageId="construction">
   <section class="py-16">
     <div class="max-w-4xl mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
         <div>
           <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-6">{c.heading}</h1>
           <!-- Highlight pills -->
@@ -89,20 +89,15 @@ const c = content[locale];
               </span>
             ))}
           </div>
+          <div class="space-y-5 text-gray-700 leading-relaxed">
+            {c.body.map((p) => <p>{p}</p>)}
+          </div>
         </div>
         <div>
-          <img src="/images/sections/construction.jpg" alt="Sustainable construction" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
+          <img src="/images/sections/sustainable-development.jpg" alt="Sustainable development" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
         </div>
       </div>
 
-      <div class="space-y-5 text-gray-700 leading-relaxed">
-        {c.body.map((p) => <p>{p}</p>)}
-      </div>
-
-      <!-- Energy image -->
-      <div class="mt-12">
-        <img src="/images/sections/energy.jpg" alt="Energy efficiency" class="rounded-xl shadow-md w-full max-h-64 object-cover" loading="lazy" />
-      </div>
     </div>
   </section>
 </BaseLayout>

@@ -78,16 +78,21 @@ const c = content[locale];
 <BaseLayout title={c.title} description={c.description} locale={locale} pageId="services">
   <section class="py-16">
     <div class="max-w-7xl mx-auto px-4">
-      <div class="max-w-3xl">
-        <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-2">{c.heading}</h1>
-        <p class="text-lg text-accent-600 font-medium mb-6">{c.intro}</p>
-        <div class="space-y-4 text-gray-700 leading-relaxed">
-          {c.body.map((p) => (
-            <p class="flex gap-3">
-              <span class="text-accent-500 mt-1 shrink-0">▸</span>
-              <span>{p}</span>
-            </p>
-          ))}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mb-12">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-500 mb-2">{c.heading}</h1>
+          <p class="text-lg text-accent-600 font-medium mb-6">{c.intro}</p>
+          <div class="space-y-4 text-gray-700 leading-relaxed">
+            {c.body.map((p) => (
+              <p class="flex gap-3">
+                <span class="text-accent-500 mt-1 shrink-0">▸</span>
+                <span>{p}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+        <div>
+          <img src="/images/sections/consulting.jpg" alt="Consulting services" class="rounded-xl shadow-md w-full object-cover" loading="lazy" />
         </div>
       </div>
 
