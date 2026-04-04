@@ -11,15 +11,15 @@ interface Props {
 const { locale } = Astro.props;
 
 const titles: Record<string, string> = {
-  bg: 'ГЕБОР ООД — Строителство и ремонти',
-  de: 'GEBOR OOD — Bau und Renovierung',
-  en: 'GEBOR OOD — Construction and Renovation',
+  bg: 'ГЕБОР ООД | Строителство и ремонти в София от 1992',
+  de: 'GEBOR OOD | Bau- und Renovierungsunternehmen in Sofia',
+  en: 'GEBOR OOD | Construction & Renovation Company, Sofia',
 };
 
 const descriptions: Record<string, string> = {
-  bg: 'ГЕБОР ООД — строителство, ремонти и реконструкция на жилищни, обществени и промишлени сгради от 1992 г.',
-  de: 'GEBOR OOD — Bau, Renovierung und Sanierung von Wohn-, Gewerbe- und Industriegebäuden seit 1992.',
-  en: 'GEBOR OOD — construction, renovation and redevelopment of residential, public and industrial buildings since 1992.',
+  bg: 'ГЕБОР ООД — строителство, ремонти и реконструкция на жилищни, обществени и промишлени сгради от София. Член на Българската строителна камара от 1994 г.',
+  de: 'GEBOR OOD — Bau, Renovierung und Sanierung von Wohn-, Gewerbe- und Industriegebäuden, aus Sofia, Bulgarien. Mitglied der Bulgarischen Baukammer seit 1994.',
+  en: 'GEBOR OOD — construction, renovation and redevelopment of residential, public and industrial buildings, based in Sofia, Bulgaria since 1992.',
 };
 
 const slides = [
@@ -85,15 +85,15 @@ const features = [
   <!-- About preview -->
   <section class="py-16">
     <div class="max-w-7xl mx-auto px-4 text-center">
-      <h2 class="text-3xl font-heading font-bold text-primary-500 mb-6">
-        {locale === 'bg' ? 'Добре дошли в ГЕБОР' : locale === 'de' ? 'Willkommen bei GEBOR' : 'Welcome to GEBOR'}
-      </h2>
+      <h1 class="text-3xl font-heading font-bold text-primary-500 mb-6">
+        {locale === 'bg' ? 'Строителство и ремонти от София — ГЕБОР ООД' : locale === 'de' ? 'Bau und Renovierung aus Sofia — GEBOR OOD' : 'Construction and Renovation from Sofia — GEBOR OOD'}
+      </h1>
       <p class="max-w-3xl mx-auto text-gray-600 text-lg leading-relaxed">
         {locale === 'bg'
-          ? 'ГЕБОР ООД е основано през октомври 1992 г. Основна дейност на дружеството е строителство, ремонт и реконструкция на жилищни, обществени и промишлени сгради. Член на Българската строителна камара от 1994 г.'
+          ? 'Основана в София през 1992 г., ГЕБОР ООД е специализирана в строителство, ремонти и реконструкция на жилищни, обществени и промишлени сгради в България и Германия. С над 30 години опит и членство в Българската строителна камара от 1994 г., ние гарантираме качество и надеждност.'
           : locale === 'de'
-            ? 'GEBOR OOD wurde im Oktober 1992 gegründet. Die Haupttätigkeit des Unternehmens umfasst Bau, Renovierung und Sanierung von Wohn-, Gewerbe- und Industriegebäuden. Mitglied der Bulgarischen Baukammer seit 1994.'
-            : 'GEBOR OOD was founded in October 1992. The company\'s main activity is construction, renovation and redevelopment of residential, public and industrial buildings. Member of the Bulgarian Construction Chamber since 1994.'}
+            ? 'Gegründet 1992 in Sofia, spezialisiert sich GEBOR OOD auf Bau, Renovierung und Sanierung von Wohn-, Gewerbe- und Industriegebäuden in Bulgarien und Deutschland. Mit über 30 Jahren Erfahrung und Mitgliedschaft in der Bulgarischen Baukammer seit 1994 stehen wir für verlässliche Qualität.'
+            : 'Founded in Sofia in 1992, GEBOR OOD specialises in construction, renovation and redevelopment of residential, commercial and industrial buildings across Bulgaria and Germany. With over 30 years of experience and membership in the Bulgarian Construction Chamber since 1994, we deliver quality you can trust.'}
       </p>
       <a
         href={getLocalizedUrl(locale, 'about')}
