@@ -5,7 +5,7 @@ import type { Locale } from '../../i18n/routes';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 
-const content: Record<Locale, { title: string; description: string; heading: string; body: string[]; openPositions: string; noPositions: string }> = {
+const content: Record<Locale, { title: string; description: string; heading: string; body: string[]; openPositions: string; bgOnlyNote?: string }> = {
   bg: {
     title: 'Кариера — ГЕБОР ООД',
     description: 'Присъединете се към екипа на ГЕБОР ООД. Търсим мотивирани специалисти в областта на строителството и инженерството.',
@@ -15,7 +15,6 @@ const content: Record<Locale, { title: string; description: string; heading: str
       'Предлагаме добри условия на труд, конкурентно заплащане и възможности за професионално развитие. Нашите служители работят по разнообразни проекти в България и в чужбина.',
     ],
     openPositions: 'Актуални позиции',
-    noPositions: 'В момента няма обявени свободни позиции. Ако имате интерес да работите с нас, изпратете ни своята автобиография на посочения имейл адрес.',
   },
   de: {
     title: 'Karriere — GEBOR OOD',
@@ -26,7 +25,7 @@ const content: Record<Locale, { title: string; description: string; heading: str
       'Wir bieten gute Arbeitsbedingungen, wettbewerbsfähige Vergütung und Möglichkeiten zur beruflichen Weiterentwicklung. Unsere Mitarbeiter arbeiten an vielfältigen Projekten in Bulgarien und im Ausland.',
     ],
     openPositions: 'Aktuelle Stellen',
-    noPositions: 'Derzeit sind keine offenen Stellen ausgeschrieben. Wenn Sie Interesse haben, bei uns zu arbeiten, senden Sie uns bitte Ihren Lebenslauf an die angegebene E-Mail-Adresse.',
+    bgOnlyNote: 'Diese Stellenangebote werden auf Bulgarisch angezeigt, da wir bulgarischsprachige Kandidaten suchen.',
   },
   en: {
     title: 'Career — GEBOR OOD',
@@ -37,11 +36,85 @@ const content: Record<Locale, { title: string; description: string; heading: str
       'We offer good working conditions, competitive remuneration and opportunities for professional development. Our employees work on diverse projects in Bulgaria and abroad.',
     ],
     openPositions: 'Open Positions',
-    noPositions: 'No positions are currently advertised. If you are interested in working with us, please send your CV to the email address provided.',
+    bgOnlyNote: 'These positions are listed in Bulgarian, as we are looking for Bulgarian-speaking candidates.',
   },
 };
 
 const c = content[locale];
+
+type Job = {
+  title: string;
+  role: string;
+  location: string;
+  employment: string;
+  intro: string;
+  requirementsLabel: string;
+  requirements: string[];
+  offerLabel: string;
+  offer: string[];
+  contactName: string;
+  phoneDisplay: string;
+  phoneDigits: string;
+  image: string;
+  slug: string;
+};
+
+const jobIntro = 'Ние от Гебор ценим своя екип и знаем, че успехът на фирмата се гради върху качествата на всеки един човек в компанията. Добрите условия на труд, атмосфера и колегиални отношения са сред нашите приоритети. За разрастване на екипа ни в района на Мюнхен, Германия търсим:';
+
+const jobs: Job[] = [
+  {
+    title: 'Кулокранист',
+    role: 'Кулокранист на груб строеж',
+    location: 'Мюнхен, Германия',
+    employment: 'Постоянна работа · Пълно работно време',
+    intro: jobIntro,
+    requirementsLabel: 'Изисквания към кандидата',
+    requirements: [
+      'удостоверение за правоспособност за работа с кулокран (с дистанционно управление)',
+      'професионален опит - предимство е опит в чужбина',
+      'отговорно отношение и спазване на установения ред и дисциплина на обекта',
+    ],
+    offerLabel: 'Предлагаме',
+    offer: [
+      'осигурен превоз и квартира',
+      'съобразено заплащане с осигуровки на базата на осигурителния максимум в България',
+      'възможност за дългосрочна заетост',
+      'не се изисква владеене на чужд език',
+      'трудов договор с Гебор ООД',
+    ],
+    contactName: 'Борислав Рашевски',
+    phoneDisplay: '0888 344 856',
+    phoneDigits: '359888344856',
+    image: '/images/jobs/tower-crane-operator.jpg',
+    slug: 'kulokranist',
+  },
+  {
+    title: 'Кофражист',
+    role: 'Майстор кофражист',
+    location: 'Мюнхен, Германия',
+    employment: 'Постоянна работа · Пълно работно време',
+    intro: jobIntro,
+    requirementsLabel: 'Изисквания към кандидатите',
+    requirements: [
+      'професионален опит като майстор кофражист - предимство е опит в чужбина',
+      'отговорно отношение и спазване на установения ред и дисциплина на обекта',
+      'не се изисква владеене на чужд език',
+    ],
+    offerLabel: 'Предлагаме',
+    offer: [
+      'осигурен превоз и квартира',
+      'съобразено заплащане с осигуровки на базата на осигурителния максимум в България',
+      'възможност за дългосрочна заетост',
+      'работа в колегиална атмосфера в сработен опитен екип',
+      'трудов договор с Гебор ООД',
+    ],
+    contactName: 'Борислав Рашевски',
+    phoneDisplay: '0888 344 856',
+    phoneDigits: '359888344856',
+    image: '/images/jobs/formwork-carpenter.jpg',
+    slug: 'kofrajist',
+  },
+];
 ---
 
 <BaseLayout title={c.title} description={c.description} locale={locale} pageId="career">
@@ -51,10 +124,70 @@ const c = content[locale];
       <div class="space-y-4 text-gray-700 leading-relaxed mb-10">
         {c.body.map((p) => <p>{p}</p>)}
       </div>
-      <h2 class="text-xl font-heading font-semibold text-primary-500 mb-4">{c.openPositions}</h2>
-      <div class="bg-gray-50 border border-gray-200 rounded-xl p-8 text-center text-gray-500">
-        {c.noPositions}
+      <h2 class="text-xl font-heading font-semibold text-primary-500 mb-2">{c.openPositions}</h2>
+      {c.bgOnlyNote && <p class="text-sm text-gray-500 italic mb-6">{c.bgOnlyNote}</p>}
+
+      <div class="space-y-8">
+        {jobs.map((job) => (
+          <div id={job.slug} class="bg-gray-50 border border-gray-200 rounded-xl overflow-hidden md:flex scroll-mt-24">
+            <img src={job.image} alt={job.title} class="w-full md:w-64 h-48 md:h-auto object-cover shrink-0" loading="lazy" />
+            <div class="p-6 md:p-8 flex-1">
+              <h3 class="group text-lg font-heading font-bold text-primary-500 flex items-center gap-2">
+                {job.role}
+                <a
+                  href={`#${job.slug}`}
+                  class="anchor-link opacity-0 group-hover:opacity-100 focus:opacity-100 text-gray-400 hover:text-accent-500 transition-opacity text-base font-normal no-underline"
+                  aria-label="Link to this job ad"
+                  title="Copy link to this job ad"
+                >#</a>
+              </h3>
+              <p class="text-accent-600 font-medium text-sm mb-1">{job.location} · {job.employment}</p>
+              <p class="text-gray-700 leading-relaxed my-4">{job.intro}</p>
+
+              <p class="text-sm font-semibold text-gray-800 mb-1">{job.requirementsLabel}:</p>
+              <ul class="list-disc list-inside text-gray-600 text-sm space-y-1 mb-4">
+                {job.requirements.map((r) => <li>{r}</li>)}
+              </ul>
+
+              <p class="text-sm font-semibold text-gray-800 mb-1">{job.offerLabel}:</p>
+              <ul class="list-disc list-inside text-gray-600 text-sm space-y-1 mb-4">
+                {job.offer.map((o) => <li>{o}</li>)}
+              </ul>
+
+              <p class="text-sm text-gray-700">
+                <span
+                  class="phone-link font-medium text-primary-500 cursor-pointer hover:underline"
+                  data-phone={job.phoneDigits.split('').reverse().join('')}
+                >{job.phoneDisplay}</span> - {job.contactName}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
+  <script>
+    document.querySelectorAll<HTMLElement>('.phone-link').forEach((el) => {
+      const phone = el.dataset.phone;
+      if (!phone) return;
+      const digits = phone.split('').reverse().join('');
+      el.addEventListener('click', () => {
+        window.location.href = `tel:+${digits}`;
+      });
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>('.anchor-link').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const url = `${window.location.origin}${window.location.pathname}${el.getAttribute('href')}`;
+        history.replaceState(null, '', el.getAttribute('href'));
+        el.closest('[id]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        navigator.clipboard?.writeText(url);
+        const original = el.textContent;
+        el.textContent = '✓';
+        setTimeout(() => { el.textContent = original; }, 1200);
+      });
+    });
+  </script>
 </BaseLayout>
